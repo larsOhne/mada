@@ -41,6 +41,13 @@ SOURCES: dict[str, str] = {
     "ches/CHES_2024_final_v2.csv": f"{CHES}/ches-europe/CHES_2024_final_v2.csv",
     "ches/1999-2024_CHES_dataset_meansV2.csv": f"{CHES}/ches-trend/1999-2024_CHES_dataset_meansV2.csv",
 }
+# Survey microdata (CSES, free, citation required). Large (~100-300 MB each): only with --survey.
+SURVEY_SOURCES: dict[str, str] = {
+    "survey/cses4_csv.zip": "https://cses.org/wp-content/uploads/2019/03/cses4_csv.zip",  # DEU 2013
+    "survey/cses5_csv.zip": "https://cses.org/wp-content/uploads/2023/07/cses5_csv.zip",  # DEU 2017, 2021
+    "survey/M6AR3_V6.csv.zip": "https://cses.org/wp-content/uploads/2026/11/M6AR3_V6.csv.zip",  # DEU 2025
+}
+
 for _year in (2013, 2017, 2021, 2025):
     for _f in ("party", "statement", "opinion", "answer", "overview"):
         SOURCES[f"wahlomat/{_year}/{_f}.json"] = f"{WOM}/{_year}/deutschland/{_f}.json"
@@ -62,9 +69,11 @@ def fetch(rel: str, url: str, force: bool) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="re-download existing files")
+    ap.add_argument("--survey", action="store_true", help="also download CSES survey microdata (large)")
     args = ap.parse_args()
     failed = []
-    for rel, url in SOURCES.items():
+    sources = {**SOURCES, **(SURVEY_SOURCES if args.survey else {})}
+    for rel, url in sources.items():
         try:
             fetch(rel, url, args.force)
         except Exception as e:  # noqa: BLE001
@@ -74,6 +83,11 @@ def main() -> int:
     if zp.exists():
         with zipfile.ZipFile(zp) as z:
             z.extractall(RAW / "bwl" / "all_years")
+    for rel in SURVEY_SOURCES:
+        zp = RAW / rel
+        if zp.exists() and not (RAW / "survey" / zp.stem).exists():
+            with zipfile.ZipFile(zp) as z:
+                z.extractall(RAW / "survey" / zp.stem)
     return 1 if failed else 0
 
 
