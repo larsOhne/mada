@@ -1,0 +1,40 @@
+# Source: Thomeczek (2025) "Ueberlappende Potenziale und Zweitpraeferenzen bei der Bundestagswahl 2025", regierungsforschung.de, 20.02.2025, Abb.1
+# URL: https://regierungsforschung.de/ueberlappende-potenziale-und-zweitpraeferenzen-bei-der-bundestagswahl-2025/
+# Data: Party-Check.org VAA users (non-representative, ~27k donors, >10k completed extras), PTV scale -5..+5. Pearson correlation between PTVs (exact values from figure).
+party_a,party_b,r
+AfD,Linke,-0.20
+AfD,Gruene,-0.45
+AfD,Volt,-0.24
+AfD,SPD,-0.34
+AfD,BSW,0.28
+AfD,Union,0.16
+AfD,FreieWaehler,0.27
+AfD,FDP,0.19
+FDP,Linke,-0.34
+FDP,Gruene,-0.33
+FDP,Volt,-0.13
+FDP,SPD,-0.24
+FDP,BSW,0.08
+FDP,Union,0.56
+FDP,FreieWaehler,0.36
+FreieWaehler,Linke,-0.17
+FreieWaehler,Gruene,-0.35
+FreieWaehler,Volt,-0.07
+FreieWaehler,SPD,-0.19
+FreieWaehler,BSW,0.30
+FreieWaehler,Union,0.36
+Union,Linke,-0.45
+Union,Gruene,-0.41
+Union,Volt,-0.26
+Union,SPD,-0.23
+Union,BSW,0.08
+BSW,Linke,0.11
+BSW,Gruene,-0.30
+BSW,Volt,-0.07
+BSW,SPD,-0.10
+SPD,Linke,0.26
+SPD,Gruene,0.51
+SPD,Volt,0.25
+Volt,Linke,0.35
+Volt,Gruene,0.45
+Gruene,Linke,0.33

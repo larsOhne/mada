@@ -1,0 +1,12 @@
+# Source: Konrad-Adenauer-Stiftung, Monitor Wahl- und Sozialforschung "Wahlmotive bei der Bundestagswahl 2025" (Dez 2025), Abb. 16, p.29; Umfrage 1057 (post-election, Feb/Mar 2025)
+# URL: https://www.kas.de/documents/d/guest/wahlmotive-bei-der-bundestagswahl-2025
+# Question: "Haetten Sie sich vorstellen koennen, gegebenenfalls auch eine andere Partei zur Bundestagswahl zu waehlen als die [gewaehlte Partei]? Wenn ja, welche Partei oder welche Parteien?" (multiple mentions). Cell = % of voters of row party (voted_for) naming alt party. 'none' = no alternative. Missing to 100 = other/dk.
+voted_for,Union,SPD,Gruene,FDP,Linke,AfD,BSW,none
+Gesamt,11,17,14,7,9,3,4,34
+Union,,17,9,16,1,4,2,53
+SPD,20,,32,3,14,1,1,36
+Gruene,12,39,,2,29,1,1,24
+FDP,46,11,3,,3,5,18,24
+Linke,4,29,45,2,,1,4,26
+AfD,13,2,0,7,1,,14,59
+BSW,17,14,11,4,24,19,,27

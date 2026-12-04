@@ -66,6 +66,27 @@ Two dimensions are not enough; three capture most structure. Cf. CHES: econ L-R 
 collapse all issue scales, except EU / Russia (where AfD and BSW align) — a candidate third axis,
 together with populism / anti-establishment (CHES `people_vs_elite`).
 
+## Published aggregate tables (in `data/reference/`)
+1. **KAS "Wahlmotive bei der Bundestagswahl 2025"** (Dec 2025, Umfrage 1057, Abb. 16) —
+   [PDF](https://www.kas.de/documents/d/guest/wahlmotive-bei-der-bundestagswahl-2025).
+   "Could you have imagined voting for another party? Which?" (multiple mentions), 7×7 + "none".
+   Best representative "consideration set | vote" target. Examples: FDP→Union 46, FDP→BSW 18,
+   Grüne→SPD 39, Linke→Grüne 45, BSW→Linke 24, BSW→AfD 19, AfD→none 59, Union→none 53.
+   Note: differs from the CSES "top-rated other party" because it measures a consideration *set*
+   (e.g. FDP→BSW 18 % here vs 3 % top-rated in CSES) — both are useful, as different moments.
+2. **Party-Check PTV data** (Thomeczek, [regierungsforschung.de](https://regierungsforschung.de/ueberlappende-potenziale-und-zweitpraeferenzen-bei-der-bundestagswahl-2025/), Feb 2025):
+   PTV correlations (9 parties) and mean PTV by intention; ~27k VAA users, non-representative → relative structure only.
+3. **Bertelsmann/YouGov gross flows 2021→2025** ([Einwurf 01/2026](https://www.bertelsmann-stiftung.de/fileadmin/files/BSt/Publikationen/GrauePublikationen/EINWURF_01_2026_Waehlerwanderung.pdf)) —
+   proximity / volatility check. **Infratest dimap net flows 2025** ([tagesschau](https://www.tagesschau.de/wahl/archiv/2025-02-23-BT-DE/analyse-wanderung.shtml)) — net only.
+4. **Repräsentative Wahlstatistik** Erst × Zweitstimme tables 2013–2025 (official, by Land/sex/age; raw files via
+   `fetch_data.py`, national % in `rws_split_pct_*.csv`). Only official series for all four elections, but
+   Erststimme is driven by candidate viability → weak proxy; best as a target for the Erststimme model.
+5. Exit-poll coalition preferences (Infratest 2025: Union voters' preferred partner SPD 39, FDP 27,
+   Grüne 11, AfD 9) and Wahl-O-Mat party agreement → priors only.
+
+Not found: forsa/Mehr Demokratie Ersatzstimme poll tables, YouGov second-preference crosstabs, a
+party×party alternatives matrix for 2021 (for 2021 use CSES).
+
 ## Secondary sources (need a GESIS account, manual download, academic use)
 - **GLES** post-election cross-sections ZA5701 (2013), ZA6801 (2017), ZA7701 (2021), ZA10100 (2025);
   Rolling Cross-Section (e.g. ZA10101 for 2025). Party Skalometer −5..+5 for more parties (≈11 in 2025:
@@ -80,6 +101,8 @@ together with populism / anti-establishment (CHES `people_vs_elite`).
 ## Modelling implications
 1. Calibrate structural parameters on CSES rating vectors for 2013/2017/2021/2025, not just
    aggregates: fit so that the simulated "second choice | vote" matrix and mean ratings match.
+   Hold out KAS 2025 consideration sets (e.g. share with utility gap below a cutoff) and
+   Bertelsmann flows as validation targets; RWS split tables as targets for the Erststimme layer.
 2. Utility = valence + spatial distance (3 dims: econ, GAL-TAN, EU/populism) + low-rank
    voter-level affective factors (e.g. AfD rejection) — the factors are identified by these ratings.
 3. Like/dislike → utility: treat ratings as noisy, ordinal measures of utility (ordered-probit link

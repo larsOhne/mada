@@ -1,0 +1,14 @@
+# Source: Bertelsmann Stiftung Einwurf 01/2026, Vehrkamp & Posthofen, "Wohin des Weges? Eine Schaetzung der Waehlerwanderungen bei der Bundestagswahl 2025", Abb. 4-10 (YouGov panel n=12000, recalled 2021 vote)
+# URL: https://www.bertelsmann-stiftung.de/fileadmin/files/BSt/Publikationen/GrauePublikationen/EINWURF_01_2026_Waehlerwanderung.pdf
+# Gross flows in voters (rounded to 10k): rows = Zweitstimme 2021 (BSW did not exist), cols = Zweitstimme 2025. Diagonal = retained. Blank = not reported. Flows to Sonstige/Nichtwaehler 2025 not given as columns.
+vote2021,Union,AfD,SPD,Gruene,Linke,BSW,FDP
+Union,7560000,1220000,390000,210000,160000,210000,340000
+SPD,2000000,910000,5420000,780000,770000,540000,140000
+Gruene,660000,190000,730000,3480000,790000,180000,70000
+FDP,1780000,880000,240000,210000,130000,180000,1280000
+AfD,190000,3980000,50000,10000,10000,80000,30000
+Linke,100000,210000,170000,120000,960000,390000,10000
+BSW,,,,,,0,
+Sonstige,400000,850000,260000,210000,370000,340000,70000
+Nichtwaehler,1240000,1920000,760000,450000,610000,500000,170000
+Erstwaehler_neu,330000,220000,180000,300000,570000,60000,60000

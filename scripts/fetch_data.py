@@ -37,6 +37,11 @@ SOURCES: dict[str, str] = {
     "bwl/btw21_strukturdaten.csv": f"{BWL}/dam/jcr/b1d3fc4f-17eb-455f-a01c-a0bf32135c5d/btw21_strukturdaten.csv",
     "bwl/btw17_strukturdaten.csv": f"{BWL}/dam/jcr/f7566722-a528-4b18-bea3-ea419371e300/btw2017_strukturdaten.csv",
     "bwl/btw13_strukturdaten.csv": f"{BWL}/dam/jcr/65ef1c2d-4df0-44e2-8881-99a176b4896c/btw2013_strukturdaten.csv",
+    # Repräsentative Wahlstatistik: Erststimme x Zweitstimme (split-ticket) by Land, sex, age
+    "bwl/btw25_rws_bst2-kombi.csv": f"{BWL}/dam/jcr/15c2d785-2c7c-4a11-bd98-9fa336086c32/btw25_rws_bst2-kombi.csv",
+    "bwl/btw21_rws_bst2-kombi.csv": f"{BWL}/dam/jcr/75bdb1eb-0b1a-4506-ae43-f1054afcfc83/btw21_rws_bst2-kombi.csv",
+    "bwl/btw17_rws_bst2-kombi.csv": f"{BWL}/dam/jcr/35969213-4117-4780-82e3-8e52aba7589a/btw17_rws_bst2-kombi.csv",
+    "bwl/btw13_rws_tab2.csv": f"{BWL}/dam/jcr/df1ec981-95b4-4bdb-9389-bba647273cf5/btw13_rws_tab2.csv",
     # Party positions: Chapel Hill Expert Survey
     "ches/CHES_2024_final_v2.csv": f"{CHES}/ches-europe/CHES_2024_final_v2.csv",
     "ches/1999-2024_CHES_dataset_meansV2.csv": f"{CHES}/ches-trend/1999-2024_CHES_dataset_meansV2.csv",
