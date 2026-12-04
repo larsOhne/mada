@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+# downloaded raw data is reproducible via scripts/fetch_data.py
+data/raw/
+data/processed/
