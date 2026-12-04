@@ -718,7 +718,7 @@ def plot_coalitions(
                     fontweight="semibold", color=TEXT, zorder=5, bbox=_LABEL_BOX)
             ax.text(xmax * 1.22, i, f"{mark} {'Mehrheit' if ok else 'keine Mehrheit'}",
                     ha="right", va="center", fontsize=9, color=TEXT if ok else TEXT_3)
-        ax.axvline(majority, color=TEXT, lw=1.0, ls=(0, (4, 3)), zorder=3, ymax=0.97)
+        ax.axvline(majority, color=TEXT, lw=1.0, ls=(0, (4, 3)), zorder=0.5, ymax=0.97)
         ax.text(majority, -0.55, f"Mehrheit {majority}", ha="center", va="bottom", fontsize=8.5,
                 color=TEXT_2, bbox=dict(boxstyle="square,pad=0.15", fc=SURFACE, ec="none"))
         ax.set_yticks(range(n))
