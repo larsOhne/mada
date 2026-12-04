@@ -15,6 +15,11 @@ Grundmandatsklausel, backup votes, ranked ballots, …) affect which coalitions 
 ## Setup
 
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev,maps]"
+python scripts/fetch_data.py            # official results, CHES, Wahl-O-Mat, geometry
+python scripts/fetch_data.py --survey   # + CSES survey microdata (large)
+python scripts/make_figures.py          # election-night graphics → docs/figures/
 pytest
 ```
+
+![Bundestagswahl 2025](docs/figures/dashboard_2025.png)

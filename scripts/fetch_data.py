@@ -37,6 +37,8 @@ SOURCES: dict[str, str] = {
     "bwl/btw21_strukturdaten.csv": f"{BWL}/dam/jcr/b1d3fc4f-17eb-455f-a01c-a0bf32135c5d/btw21_strukturdaten.csv",
     "bwl/btw17_strukturdaten.csv": f"{BWL}/dam/jcr/f7566722-a528-4b18-bea3-ea419371e300/btw2017_strukturdaten.csv",
     "bwl/btw13_strukturdaten.csv": f"{BWL}/dam/jcr/65ef1c2d-4df0-44e2-8881-99a176b4896c/btw2013_strukturdaten.csv",
+    # Wahlkreis boundaries 2025 (generalised shapefile, UTM32), used for the winner map
+    "geo/btw25_geometrie_wahlkreise_shp.zip": f"{BWL}/dam/jcr/aa735279-6f34-4222-b7e0-2d5192ee29c3/btw25_geometrie_wahlkreise_shp.zip",
     # Repräsentative Wahlstatistik: Erststimme x Zweitstimme (split-ticket) by Land, sex, age
     "bwl/btw25_rws_bst2-kombi.csv": f"{BWL}/dam/jcr/15c2d785-2c7c-4a11-bd98-9fa336086c32/btw25_rws_bst2-kombi.csv",
     "bwl/btw21_rws_bst2-kombi.csv": f"{BWL}/dam/jcr/75bdb1eb-0b1a-4506-ae43-f1054afcfc83/btw21_rws_bst2-kombi.csv",

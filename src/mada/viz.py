@@ -602,8 +602,12 @@ def build_coalitions(
     max_size: int = 3,
     blocs: Mapping[str, Iterable[str]] | None = None,
     drop_incomplete: bool = True,
+    auto: bool = False,
 ) -> dict[str, tuple[str, ...]]:
-    """Named coalitions plus automatically found minimal majorities.
+    """Named coalitions, optionally plus automatically found minimal majorities.
+
+    With ``auto=False`` (default) only the named coalitions are returned; the
+    automatic enumeration includes politically implausible combinations.
 
     Named coalitions with a member that holds no seats are dropped when
     ``drop_incomplete`` (e.g. "Ampel" without the FDP). Coalitions with the
@@ -624,7 +628,7 @@ def build_coalitions(
             continue
         seen.add(frozenset(present))
         out[label] = present
-    for combo in enumerate_coalitions(s, majority, max_size, blocs):
+    for combo in (enumerate_coalitions(s, majority, max_size, blocs) if auto else []):
         if frozenset(combo) in seen:
             continue
         seen.add(frozenset(combo))
@@ -638,6 +642,7 @@ def plot_coalitions(
     majority: int | None = None,
     *,
     named: Mapping[str, Sequence[str]] | None = None,
+    auto: bool = False,
     max_size: int = 3,
     blocs: Mapping[str, Iterable[str]] | None = None,
     sort: bool = True,
@@ -652,8 +657,8 @@ def plot_coalitions(
 
     ``coalitions`` may be a dict ``label -> members`` or a list of member
     lists; members can be parties or blocs ("CDU/CSU"). If None, the list is
-    :func:`build_coalitions` (named coalitions + minimal majorities of up to
-    ``max_size`` parties). Each bloc is drawn as one segment per party.
+    :func:`build_coalitions` (named coalitions; with ``auto=True`` also minimal
+    majorities of up to ``max_size`` parties). Each bloc is drawn as one segment per party.
     """
     s = _as_series(seats).astype(int)
     s = s[s > 0]
@@ -661,7 +666,7 @@ def plot_coalitions(
     majority = majority_threshold(total) if majority is None else majority
     blocs = dict(BLOCS if blocs is None else blocs)
     if coalitions is None:
-        coalitions = build_coalitions(s, named, majority, max_size, blocs)
+        coalitions = build_coalitions(s, named, majority, max_size, blocs, auto=auto)
     elif not isinstance(coalitions, Mapping):
         coalitions = {" + ".join(c): tuple(c) for c in coalitions}
 

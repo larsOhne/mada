@@ -14,6 +14,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+maps = ["pyshp>=2.3"]  # Wahlkreis map in mada.viz.plot_constituency_winners
 
 [build-system]
 requires = ["setuptools>=68"]
