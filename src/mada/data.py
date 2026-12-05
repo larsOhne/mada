@@ -14,6 +14,7 @@ __all__ = [
     "PARTY_ALIASES",
     "normalize_party",
     "load_kerg2",
+    "load_kerg",
     "vote_shares",
     "constituency_winners",
     "land_names",
@@ -28,6 +29,17 @@ PARTY_ALIASES: dict[str, str] = {
     "DIE LINKE.": "Linke",
     "FREIE WÄHLER": "FW",
     "BSW": "BSW",
+}
+
+#: Spellings of the system groups in the wide ``kerg.csv`` files (all years).
+_SYSTEM_ALIASES: dict[str, str] = {
+    "Wahlberechtigte": "Wahlberechtigte",
+    "Wähler": "Wähler",
+    "Wählende": "Wählende",
+    "Ungültige": "Ungültige",
+    "Ungültige Stimmen": "Ungültige",
+    "Gültige": "Gültige",
+    "Gültige Stimmen": "Gültige",
 }
 
 LEVELS = {"Bund": "Bund", "Land": "Land", "Wahlkreis": "Wahlkreis"}
@@ -73,7 +85,10 @@ def load_kerg2(path: str | Path, include_system: bool = False) -> pd.DataFrame:
     party, group_type, vote, votes, pct`` (``group_type`` is "party",
     "independent" or "system"; plus ``elected`` – the party of the seated
     constituency winner, or "–" if the winner was not seated – when the
-    file has a ``Gewählt`` column, i.e. 2025 onwards).
+    file has a ``Gewählt`` column, i.e. 2025 onwards). Column ``prev_votes``
+    holds ``VorpAnzahl``: the previous election's count **on the current
+    boundaries** (missing for groups that did not stand last time and for
+    independents).
     """
     raw = pd.read_csv(
         path,
@@ -100,11 +115,121 @@ def load_kerg2(path: str | Path, include_system: bool = False) -> pd.DataFrame:
             "vote": pd.to_numeric(raw["Stimme"], errors="coerce").astype("Int64"),
             "votes": _to_float(raw["Anzahl"]).astype("Int64"),
             "pct": _to_float(raw["Prozent"]),
+            "prev_votes": _to_float(raw["VorpAnzahl"]).astype("Int64")
+            if "VorpAnzahl" in raw.columns
+            else pd.Series(pd.NA, index=raw.index, dtype="Int64"),
         }
     )
     if "Gewählt" in raw.columns:
         out["elected"] = raw["Gewählt"].map(normalize_party)
     return out.reset_index(drop=True)
+
+
+def _read_text(path: str | Path) -> str:
+    data = Path(path).read_bytes()
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return data.decode("latin-1")
+
+
+def _ffill(row: list[str]) -> list[str]:
+    out, last = [], ""
+    for v in row:
+        v = v.strip()
+        last = v or last
+        out.append(last)
+    return out
+
+
+def load_kerg(path: str | Path, year: int | None = None, include_system: bool = False) -> pd.DataFrame:
+    """Load a wide ``kerg.csv`` (3 header rows, 4 columns per group) into tidy rows.
+
+    Works for the 2013 file (ISO-8859-1, Land rows numbered 901–916, Bund 999)
+    and the newer UTF-8 files (Land rows 1–16 with ``gehört zu`` = 99, Bund 99,
+    2025 with an extra ``Gewählt`` column). Returns the same columns as
+    :func:`load_kerg2` up to ``pct`` plus ``prev_votes`` (the "Vorperiode"
+    columns, i.e. the previous election on the current boundaries). Party
+    names are passed through :func:`normalize_party`; long official names in
+    the 2017+ wide files are *not* shortened. Independents are not listed
+    separately in the older files (they are part of ``Übrige``, group_type
+    "other"). ``pct`` is computed from ``Gültige`` of the same area and vote.
+    """
+    import csv
+    import io
+    import re
+
+    text = _read_text(path)
+    lines = text.splitlines()
+    hdr = next(i for i, ln in enumerate(lines) if ln.startswith("Nr;"))
+    if year is None:
+        pre = "\n".join(lines[:hdr])
+        m = re.search(r"\(\d{1,2}\.\s*\w+\s+(\d{4})\)", pre) or re.search(r"Bundestagswahl\s+(\d{4})", pre)
+        if not m:
+            raise ValueError(f"cannot infer election year from {path}; pass year=")
+        year = int(m.group(1))
+    rows = list(csv.reader(io.StringIO("\n".join(lines[hdr:])), delimiter=";"))
+    h1, h2, h3 = _ffill(rows[0]), _ffill(rows[1]), [v.strip() for v in rows[2]]
+    first = next(j for j, v in enumerate(rows[0]) if v.strip() == "Wahlberechtigte")
+    cols = []  # (col index, group, vote, period)
+    for j in range(first, len(h1)):
+        stimme = h2[j] if j < len(h2) else ""
+        period = h3[j] if j < len(h3) else ""
+        if not h1[j] or not stimme or not period:
+            continue
+        vote = 1 if stimme.startswith("Erst") else 2 if stimme.startswith("Zweit") else None
+        cols.append((j, h1[j], vote, "prev" if period.startswith("Vorp") else "cur"))
+
+    recs: dict[tuple, dict] = {}
+    for r in rows[3:]:
+        if not r or not r[0].strip():
+            continue
+        nr = int(r[0])
+        name = r[1].strip()
+        parent = r[2].strip()
+        if parent == "99":
+            level, area_id, parent_id = "Land", nr - 900 if nr > 900 else nr, 99
+        elif not parent:
+            level, area_id, parent_id = "Bund", 99, pd.NA
+        else:
+            level, area_id, parent_id = "Wahlkreis", nr, int(parent)
+        for j, group, vote, period in cols:
+            v = r[j].strip() if j < len(r) else ""
+            sysname = _SYSTEM_ALIASES.get(group)
+            if sysname in ("Wahlberechtigte", "Wähler", "Wählende"):
+                if vote == 2:
+                    continue
+                vote = None
+            if sysname:
+                party, gtype = sysname, "system"
+            elif group.startswith("EB:") or group.startswith("Einzelbewerber"):
+                party, gtype = group, "independent"
+            elif group == "Übrige":
+                party, gtype = group, "other"
+            else:
+                party, gtype = normalize_party(group), "party"
+            key = (level, area_id, party, vote)
+            rec = recs.setdefault(key, {
+                "year": year, "level": level, "area_id": area_id, "area_name": name,
+                "parent_id": parent_id, "party": party, "group_type": gtype, "vote": vote,
+                "votes": "", "prev_votes": ""})
+            rec["votes" if period == "cur" else "prev_votes"] = v
+    out = pd.DataFrame(list(recs.values()))
+    out["parent_id"] = pd.to_numeric(out["parent_id"], errors="coerce").astype("Int64")
+    out["vote"] = pd.to_numeric(out["vote"], errors="coerce").astype("Int64")
+    out["votes"] = _to_float(out["votes"]).astype("Int64")
+    out["prev_votes"] = _to_float(out["prev_votes"]).astype("Int64")
+    out = out[out["votes"].notna() | out["prev_votes"].notna()]
+    valid = out[out["party"] == "Gültige"].set_index(["level", "area_id", "vote"])["votes"]
+    key = pd.MultiIndex.from_frame(out[["level", "area_id", "vote"]])
+    denom = valid.reindex(key).to_numpy(dtype="float64", na_value=float("nan"))
+    out["pct"] = 100 * out["votes"].to_numpy(dtype="float64", na_value=float("nan")) / denom
+    out.loc[out["group_type"] == "system", "pct"] = float("nan")
+    if not include_system:
+        out = out[out["group_type"] != "system"]
+    order = ["year", "level", "area_id", "area_name", "parent_id", "party", "group_type",
+             "vote", "votes", "pct", "prev_votes"]
+    return out[order].reset_index(drop=True)
 
 
 def vote_shares(

@@ -1,0 +1,14 @@
+# Erststimmen-Kennzahlen 2017 je Partei (Wahlkreisebene, amtliches Endergebnis)
+# Quelle: Die Bundeswahlleiterin, btw17_kerg2.csv; rws_same_party_pct aus der Repräsentativen Wahlstatistik
+# Definitionen: docs/zielgroessen_erststimme.md; erzeugt von scripts/build_constituency_targets.py
+year,party,n_wk_contested,wk_won,wk_zweit_first,wins_not_zweit_first,share_wins_not_zweit_first,wk_prev_won,wk_retained,retention_rate,erst_votes,zweit_votes,erst_pct,zweit_pct,gap_pp_national,mean_gap_pp,corr_erst_zweit,rws_same_party_pct
+2017,CDU,253,185,210,4,0.0216,189,177,0.9365,14030751,12447656,30.2455,26.7602,3.4852,4.1087,0.9411,85.2295
+2017,SPD,299,59,29,30,0.5085,59,51,0.8644,11429231,9539381,24.6375,20.5080,4.1295,4.1367,0.9559,82.3599
+2017,CSU,46,46,46,0,0.0000,46,46,1.0000,3255487,2869688,7.0177,6.1693,0.8484,5.4182,0.9194,87.2936
+2017,Linke,298,5,7,0,0.0000,4,4,1.0000,3966637,4297270,8.5507,9.2384,-0.6877,-0.6383,0.9641,66.5245
+2017,AfD,286,3,7,0,0.0000,0,0,,5317499,5878115,11.4627,12.6369,-1.1742,-0.6969,0.9948,78.5208
+2017,Grüne,298,1,0,1,1.0000,1,1,1.0000,3717922,4158400,8.0146,8.9398,-0.9253,-0.9040,0.9375,51.7029
+2017,FDP,299,0,0,0,,0,0,,3249238,4999449,7.0042,10.7479,-3.7437,-3.6919,0.7742,43.5600
+2017,FW,178,0,0,0,,0,0,,589056,463292,1.2698,0.9960,0.2738,0.8322,0.9296,
+2017,Einzelbewerber,110,0,0,0,,0,0,,100889,0,0.2175,,,,,
+2017,Insgesamt,299,299,299,35,0.1171,299,279,0.9331,46389615,46515492,100.0000,100.0000,,,,

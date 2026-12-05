@@ -107,3 +107,64 @@ party×party alternatives matrix for 2021 (for 2021 use CSES).
    voter-level affective factors (e.g. AfD rejection) — the factors are identified by these ratings.
 3. Like/dislike → utility: treat ratings as noisy, ordinal measures of utility (ordered-probit link
    or rank-based likelihood), since scale use differs between respondents.
+
+## Aufbereitete Zielgrößen (CSES)
+
+Erzeugt mit `python scripts/build_survey_targets.py` (Loader: `mada.survey.load_cses`;
+Rohdaten via `python scripts/fetch_data.py --survey` nach `data/raw/survey/`). Ausgabe in
+`data/reference/targets/cses_{jahr}_second_choice.csv`, `…_mean_ratings.csv`,
+`…_rating_corr.csv`, `…_n.csv`; Befragtendatei `data/processed/cses_de.parquet` (bzw. `.csv`).
+
+Zweitpräferenz = am besten bewertete *andere* Partei (Skalometer 0–10, Gleichstände geteilt),
+gewichteter Anteil in % je Zweitstimmen-Gruppe; n = ungewichtete Befragte der Gruppe.
+
+| Jahr | gewählt ↓ / 2. → | Linke | BSW | SPD | Grüne | FDP | CDU/CSU | AfD | n |
+|---|---|---|---|---|---|---|---|---|---|
+| 2013 | Linke | – |  | 40 | 34 | 1 | 14 | 10 | 178 |
+| 2013 | SPD | 19 |  | – | 42 | 3 | 33 | 4 | 436 |
+| 2013 | Grüne | 15 |  | 50 | – | 1 | 31 | 2 | 133 |
+| 2013 | FDP | 1 |  | 16 | 5 | – | 75 | 4 | 38 |
+| 2013 | CDU/CSU | 6 |  | 44 | 16 | 27 | – | 7 | 579 |
+| 2013 | AfD | 12 |  | 17 | 19 | 15 | 38 | – | 63 |
+| 2017 | Linke | – |  | 42 | 34 | 9 | 10 | 5 | 188 |
+| 2017 | SPD | 14 |  | – | 36 | 13 | 34 | 3 | 338 |
+| 2017 | Grüne | 20 |  | 46 | – | 10 | 23 | 0 | 224 |
+| 2017 | FDP | 7 |  | 13 | 14 | – | 63 | 3 | 200 |
+| 2017 | CDU/CSU | 5 |  | 34 | 24 | 33 | – | 4 | 504 |
+| 2017 | AfD | 19 |  | 20 | 6 | 28 | 27 | – | 162 |
+| 2021 | Linke | – |  | 30 | 56 | 9 | 2 | 3 | 180 |
+| 2021 | SPD | 11 |  | – | 47 | 12 | 26 | 3 | 785 |
+| 2021 | Grüne | 24 |  | 53 | – | 11 | 12 | 1 | 540 |
+| 2021 | FDP | 4 |  | 17 | 17 | – | 53 | 8 | 323 |
+| 2021 | CDU/CSU | 1 |  | 31 | 16 | 49 | – | 3 | 589 |
+| 2021 | AfD | 12 |  | 16 | 4 | 48 | 20 | – | 183 |
+| 2025 | Linke | – | 11 | 30 | 47 | 3 | 7 | 2 | 715 |
+| 2025 | BSW | 40 | – | 14 | 3 | 7 | 17 | 19 | 333 |
+| 2025 | SPD | 15 | 2 | – | 44 | 3 | 34 | 1 | 966 |
+| 2025 | Grüne | 29 | 0 | 55 | – | 2 | 13 | 0 | 1058 |
+| 2025 | FDP | 4 | 5 | 7 | 5 | – | 67 | 12 | 268 |
+| 2025 | CDU/CSU | 5 | 4 | 33 | 14 | 35 | – | 10 | 1749 |
+| 2025 | AfD | 9 | 40 | 6 | 2 | 16 | 27 | – | 818 |
+
+Hinweise und Einschränkungen:
+- **Gewichtung:** Für keine der vier deutschen Studien gibt es ein politisches Gewicht (CSES-Variable
+  konstant 1). Verwendet wird das demografische Gewicht (Design inkl. Ost-Oversampling, Alter,
+  Geschlecht, Bildung, Gemeindegröße): `D1012_2` (2013), `E1012_2` (2017/2021), für 2025 `F1101_2`
+  (in AR3 sind die Polity-Gewichte `F1103_*` alle 1), jeweils auf Mittelwert 1 normiert.
+  Die „ersten Ergebnisse 2025“ oben (mit `F1103_3`) sind daher faktisch *ungewichtet*; mit
+  Demografiegewicht verschieben sich Werte um bis zu ~5 Punkte (z. B. Union → FDP 37 → 35,
+  → SPD 31 → 33; FDP → Union 71 → 67).
+- **Union:** Die Wahlentscheidung kennt nur „CDU/CSU“; zugeordnet wird CSU in Bayern, sonst CDU
+  (Land ist in allen vier Jahren bekannt). Die Union-Bewertung `rating_CDU/CSU` ist die
+  CSU-Bewertung in Bayern und die CDU-Bewertung sonst (bisher: max(CDU, CSU); das ändert
+  einzelne Zellen um 1–6 Punkte, v. a. AfD → Union 2025: 33 → 27).
+- **Parteibuchstaben** je Studie aus Codebuch Teil 3 und den Partei-IDs `?5000_A–I` geprüft; die
+  Tabelle oben ist korrekt. 2013 fehlen 29 % der AfD- und 20 % der Piraten-Bewertungen
+  („kenne ich nicht“/„weiß nicht“), sonst < 5 %. Bewertungen ≥ 96 und Links-rechts-Codes ≥ 95 → fehlend.
+- **Fallzahlen** teils klein (2013: FDP 38, AfD 63; 2017: AfD 162) → Standardfehler einzelner
+  Zellen bis ~7 Punkte; bei der Kalibrierung nach n gewichten.
+- **Stichprobe:** GLES-Nachwahl (2025 überwiegend online), Grüne/Linke über-, AfD
+  unterrepräsentiert; Selektion engagierter Befragter innerhalb der Parteien bleibt.
+  Wahlentscheidung ist Rückerinnerung. „Ost“ = Länder 12–16 (Berlin zählt zum Westen).
+- Zusätzlich im Befragtendatensatz: Links-rechts-Selbsteinstufung `lr_self` und
+  Parteieinstufungen `lr_<partei>` (0–10), Erststimme `vote_const`, Alter, Geschlecht, ISCED-Bildung.

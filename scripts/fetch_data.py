@@ -92,9 +92,11 @@ def main() -> int:
             z.extractall(RAW / "bwl" / "all_years")
     for rel in SURVEY_SOURCES:
         zp = RAW / rel
-        if zp.exists() and not (RAW / "survey" / zp.stem).exists():
+        # cses4_csv.zip -> survey/cses4_csv/, M6AR3_V6.csv.zip -> survey/M6AR3_V6/
+        out = RAW / "survey" / zp.stem.removesuffix(".csv")
+        if zp.exists() and not out.exists():
             with zipfile.ZipFile(zp) as z:
-                z.extractall(RAW / "survey" / zp.stem)
+                z.extractall(out)
     return 1 if failed else 0
 
 

@@ -1,0 +1,15 @@
+# Erststimmen-Kennzahlen 2025 je Partei (Wahlkreisebene, amtliches Endergebnis)
+# Quelle: Die Bundeswahlleiterin, btw25_kerg2.csv; rws_same_party_pct aus der Repräsentativen Wahlstatistik
+# Definitionen: docs/zielgroessen_erststimme.md; erzeugt von scripts/build_constituency_targets.py
+year,party,n_wk_contested,wk_won,wk_zweit_first,wins_not_zweit_first,share_wins_not_zweit_first,wk_prev_won,wk_retained,retention_rate,erst_votes,zweit_votes,erst_pct,zweit_pct,gap_pp_national,mean_gap_pp,corr_erst_zweit,rws_same_party_pct
+2025,CDU,252,143,170,1,0.0070,100,89,0.8900,12604184,11196374,25.4602,22.5508,2.9094,3.4299,0.9677,89.6763
+2025,CSU,47,47,47,0,0.0000,46,46,1.0000,3272064,2964028,6.6095,5.9699,0.6396,4.0159,0.8888,91.2593
+2025,AfD,295,46,49,0,0.0000,14,14,1.0000,10177318,10328780,20.5580,20.8034,-0.2454,-0.0182,0.9954,89.9235
+2025,SPD,299,45,17,28,0.6222,120,45,0.3750,9936433,8149124,20.0714,16.4133,3.6581,3.7621,0.9427,82.7921
+2025,Grüne,297,12,9,4,0.3333,16,9,0.5625,5443393,5762380,10.9956,11.6061,-0.6106,-0.6152,0.9621,70.3633
+2025,Linke,297,6,7,1,0.1667,3,3,1.0000,3933297,4356532,7.9452,8.7746,-0.8294,-0.7740,0.8999,60.7239
+2025,FDP,299,0,0,0,,0,0,,1622912,2148757,3.2783,4.3279,-1.0496,-1.0358,0.8295,49.8464
+2025,FW,268,0,0,0,,0,0,,1254565,769279,2.5342,1.5494,0.9848,1.1657,0.8801,
+2025,BSW,35,0,0,0,,0,0,,299401,2472947,0.6048,4.9808,-4.3760,-1.6169,0.9599,
+2025,Einzelbewerber,62,0,0,0,,0,0,,70163,0,0.1417,,,,,
+2025,Insgesamt,299,299,299,34,0.1137,299,206,0.6890,49505389,49649512,100.0000,100.0000,,,,

@@ -1,0 +1,14 @@
+# Erststimmen-Kennzahlen 2013 je Partei (Wahlkreisebene, amtliches Endergebnis)
+# Quelle: Die Bundeswahlleiterin, btw13_kerg.csv; rws_same_party_pct aus der Repräsentativen Wahlstatistik
+# Definitionen: docs/zielgroessen_erststimme.md; erzeugt von scripts/build_constituency_targets.py
+year,party,n_wk_contested,wk_won,wk_zweit_first,wins_not_zweit_first,share_wins_not_zweit_first,wk_prev_won,wk_retained,retention_rate,erst_votes,zweit_votes,erst_pct,zweit_pct,gap_pp_national,mean_gap_pp,corr_erst_zweit,rws_same_party_pct
+2013,CDU,254,191,215,0,0.0000,173,168,0.9711,16233642,14921877,37.2118,34.1252,3.0866,3.5937,0.9652,89.7960
+2013,SPD,299,58,34,24,0.4138,64,53,0.8281,12843458,11252215,29.4406,25.7330,3.7076,3.7027,0.9700,84.1495
+2013,CSU,45,45,45,0,0.0000,45,45,1.0000,3544079,3243569,8.1240,7.4178,0.7062,4.6247,0.9616,92.3071
+2013,Linke,298,4,5,0,0.0000,16,4,0.2500,3585178,3755699,8.2182,8.5890,-0.3708,-0.3297,0.9859,69.2272
+2013,Grüne,299,1,0,1,1.0000,1,1,1.0000,3180299,3694057,7.2901,8.4480,-1.1580,-1.1675,0.8752,51.4080
+2013,FDP,298,0,0,0,,0,0,,1028645,2083533,2.3579,4.7649,-2.4070,-2.3708,0.6697,27.4463
+2013,PIRATEN,276,0,0,0,,0,0,,963623,959177,2.2089,2.1936,0.0153,0.1738,0.7390,
+2013,AfD,158,0,0,0,,0,0,,810915,2056985,1.8588,4.7042,-2.8453,-1.0255,0.9114,
+2013,NPD,258,0,0,0,,0,0,,635135,560828,1.4559,1.2826,0.1733,0.3387,0.9771,
+2013,Insgesamt,299,299,299,25,0.0836,299,271,0.9064,43625042,43726856,100.0000,100.0000,,,,

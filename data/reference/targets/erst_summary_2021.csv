@@ -1,0 +1,17 @@
+# Erststimmen-Kennzahlen 2021 je Partei (Wahlkreisebene, amtliches Endergebnis (Original Sept. 2021, vor der Berliner Wiederholungswahl))
+# Quelle: Die Bundeswahlleiterin, btw2021_kerg2.csv; rws_same_party_pct aus der Repräsentativen Wahlstatistik
+# Definitionen: docs/zielgroessen_erststimme.md; erzeugt von scripts/build_constituency_targets.py
+year,party,n_wk_contested,wk_won,wk_zweit_first,wins_not_zweit_first,share_wins_not_zweit_first,wk_prev_won,wk_retained,retention_rate,erst_votes,zweit_votes,erst_pct,zweit_pct,gap_pp_national,mean_gap_pp,corr_erst_zweit,rws_same_party_pct
+2021,SPD,299,121,151,7,0.0579,59,54,0.9153,12234690,11955434,26.3895,25.7427,0.6468,0.7014,0.9356,77.9855
+2021,CDU,253,98,63,35,0.3571,185,96,0.5189,10451524,8775471,22.5433,18.8955,3.6478,4.3250,0.9456,88.7118
+2021,CSU,46,45,43,2,0.0444,46,45,0.9783,2788048,2402827,6.0136,5.1738,0.8398,5.2200,0.8450,89.6113
+2021,Grüne,299,16,25,1,0.0625,1,1,1.0000,6469081,6852206,13.9534,14.7543,-0.8009,-0.8997,0.9599,69.2697
+2021,AfD,293,16,17,3,0.1875,3,3,1.0000,4695611,4803902,10.1281,10.3439,-0.2157,-0.0603,0.9958,83.7090
+2021,Linke,296,3,0,3,1.0000,5,3,0.6000,2307536,2270906,4.9772,4.8898,0.0874,0.1150,0.9371,63.7998
+2021,FDP,299,0,0,0,,0,0,,4042951,5319952,8.7204,11.4550,-2.7346,-2.7163,0.8378,55.2532
+2021,FW,270,0,0,0,,0,0,,1334739,1127784,2.8789,2.4284,0.4506,0.6083,0.9710,
+2021,dieBasis,286,0,0,0,,0,0,,735451,630153,1.5863,1.3569,0.2295,0.2529,0.9189,
+2021,Die PARTEI,200,0,0,0,,0,0,,543145,461570,1.1715,0.9939,0.1777,0.6714,0.7522,
+2021,Tierschutzpartei,48,0,0,0,,0,0,,163201,675353,0.3520,1.4542,-1.1022,0.3410,0.9305,
+2021,Einzelbewerber,197,0,0,0,,0,0,,110894,0,0.2392,,,,,
+2021,Insgesamt,299,299,299,51,0.1706,299,202,0.6756,46362013,46442023,100.0000,100.0000,,,,
