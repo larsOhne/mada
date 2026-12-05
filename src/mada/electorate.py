@@ -229,11 +229,11 @@ class Electorate:
         J = pd.DataFrame(np.einsum("a,aijk->jk", w, joint) / P.shape[1], index=among, columns=among)
         if groups:
             g = [groups.get(q, q) for q in among]
-            J = J.groupby(g).sum().T.groupby(g).sum().T
-            for q in set(g):
-                J.loc[q, q] = 0.0
             order = list(dict.fromkeys(g))
-            J = J.loc[order, order]
+            G = np.array([[gi == o for o in order] for gi in g], dtype=float)   # (m, groups)
+            Jg = G.T @ J.values @ G
+            np.fill_diagonal(Jg, 0.0)
+            J = pd.DataFrame(Jg, index=order, columns=order)
         return J.div(J.sum(axis=1), axis=0) * 100
 
     def sample_utilities(self, alpha: pd.Series, rng=None, params: Params | None = None) -> pd.DataFrame:

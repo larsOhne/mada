@@ -96,7 +96,7 @@ class ElectionModel:
     def fit_structural(self, ridge: float = 0.02, maxiter: int = 300):
         target, rw = self.survey_target()
         land = self.shares(level="land")
-        w = self.wk_meta().groupby("land").eligible.sum().reindex(land.index).values
+        w = self.wk_meta().groupby("land").eligible.sum().reindex(land.index).to_numpy(dtype=float)
         among = [p for p in self.parties if GROUPS.get(p, p) in target.columns]
         res = fit_structural(self.electorate, land, target, row_weights=rw, weights=w,
                              ridge=ridge, maxiter=maxiter, among=among, groups=GROUPS)
@@ -140,7 +140,7 @@ class ElectionModel:
         """National Zweit -> Erst split matrix (% of Zweitstimme party) implied by the model."""
         Pz = self.electorate.probabilities(self.alpha)[:, :, 1:]
         Pe = self.erst_probabilities(theta, viability)[:, :, 1:]
-        w = self.wk_meta().reindex(self.alpha.index).eligible.values
+        w = self.wk_meta().reindex(self.alpha.index).eligible.to_numpy(dtype=float)
         J = np.einsum("w,wnj,wnk->jk", w, Pz, Pe)
         M = pd.DataFrame(J, index=self.parties, columns=self.parties)
         return M.div(M.sum(axis=1), axis=0) * 100
@@ -184,7 +184,7 @@ class ElectionModel:
     def expected_votes(self, alpha: pd.DataFrame | None = None, erst_theta: dict | None = None):
         """Expected Zweit- and Erststimmen per Wahlkreis (counts)."""
         alpha = self.alpha if alpha is None else alpha
-        elig = self.wk_meta().reindex(alpha.index).eligible.values[:, None]
+        elig = self.wk_meta().reindex(alpha.index).eligible.to_numpy(dtype=float)[:, None]
         Pz = self.electorate.probabilities(alpha).mean(axis=1)
         Pe = self.erst_probabilities(erst_theta or self.erst, alpha=alpha).mean(axis=1)
         cols = self.electorate.options
