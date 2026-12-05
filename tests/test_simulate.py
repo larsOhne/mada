@@ -12,7 +12,7 @@ def model():
     from mada.model import ElectionModel
     m = ElectionModel.build(2025, n=150)
     m.fit_valence()
-    m.erst = {"delta": 0.3, "gamma": 0.5, "kappa": {}}
+    m.erst = {"delta": 0.3, "gamma": 0.5, "omega": 2.0, "kappa": {}}
     return m
 
 
@@ -40,3 +40,17 @@ def test_simulate_baseline_seats(model):
     t = seat_table(sims)
     assert t.loc["2025"].sum() == 630
     assert t.loc["2025", "SSW"] == 1
+
+
+def test_erst_joint_consistent_with_marginal(model):
+    th = model.erst
+    P, joint = model.erst_probabilities(th, return_joint=True, iters=5)
+    marg = P.mean(axis=1)[:, 1:]                       # (W, J) Erststimme shares
+    assert np.allclose(joint.sum(axis=1), marg, atol=1e-10)
+    Pz = model.electorate.probabilities(model.alpha).mean(axis=1)[:, 1:]
+    assert np.allclose(joint.sum(axis=2), Pz, atol=1e-10)   # rows = Zweitstimme shares
+    split = model.split_from_model(th)
+    assert np.allclose(split.sum(axis=1), 100)
+    # loyalty bonus raises straight-ticket voting
+    lo = model.split_from_model({**th, "omega": 0.0})
+    assert np.diag(split.values).mean() > np.diag(lo.values).mean()

@@ -139,41 +139,62 @@ class ElectionModel:
         el.xi, el.f, el.eta = el.xi[:el.n], el.f[:el.n], el.eta[:el.n]
         return el
 
-    def erst_probabilities(self, theta: dict, viability: pd.DataFrame | None = None,
-                           alpha: pd.DataFrame | None = None, iters: int = 30,
-                           el: Electorate | None = None) -> np.ndarray:
-        """(W, n, J+1) Erststimme choice probabilities; viability from a fixed point if None."""
+    def _erst_kernel(self, theta, v_exp, base, H, avail, Pz_i):
+        """Per-voter quantities for the Erststimme given expectations ``v_exp``.
+
+        Voters who cast a Zweitstimme for party j choose a candidate by logit over
+        V^E_k = V_k + kappa_k + delta*inc_k + gamma*log(viability_k) + omega*[k == j]
+        (loyalty to the own list party); abstainers abstain. Returns
+        (expV (W,n,J), a_j = p_j / denom_j (W,n,J), extra (W,n,J)) so that
+        P(Z=j, E=k) = a_j * expV_k * (1 + (e^omega - 1)[k == j]).
+        """
+        U = base + theta["gamma"] * np.log(np.clip(v_exp, 1e-4, 1))[:, None, :] + H[None, :, :]
+        U = np.where(avail[:, None, :], U, -np.inf)
+        U = U - U.max(axis=2, keepdims=True)
+        expV = np.exp(U)                                             # (W, n, J)
+        S = expV.sum(axis=2, keepdims=True)
+        bonus = np.expm1(theta.get("omega", 0.0))
+        denom = S + bonus * expV                                    # denominators per Zweit party j
+        a = Pz_i / denom
+        return expV, a, bonus
+
+    def erst_probabilities(self, theta: dict, alpha: pd.DataFrame | None = None, iters: int = 30,
+                           el: Electorate | None = None, return_joint: bool = False):
+        """Erststimme choice probabilities (W, n, J+1), expectations from a damped fixed point
+        started at the Wahlkreis Zweitstimme strength. With ``return_joint`` also the
+        national-weight-free joint array J[w, j, k] = sum_i P(Z=j, E=k) / n."""
         alpha = self.alpha if alpha is None else alpha
         el = self.electorate if el is None else el
         inc = self._erst_inputs().reindex(alpha.index).values
         kappa = np.array([theta["kappa"].get(p, 0.0) for p in self.parties])
-        a = alpha.values
-        avail = np.isfinite(a)
+        a_ = alpha.values
+        avail = np.isfinite(a_)
         H = el.heterogeneity()
-        base = np.where(avail, a, 0.0) + kappa[None, :] + theta["delta"] * inc
-        if viability is not None:
-            v = viability.reindex(index=alpha.index, columns=self.parties).fillna(1e-4).values
-            return el._probs(base + theta["gamma"] * np.log(np.clip(v, 1e-4, 1)), H, avail)
-        # expectations start from the parties' Zweitstimme strength in the Wahlkreis (poll-like
-        # information); the strategic term can have several equilibria, so the start matters.
-        Pz = el._probs(np.where(avail, a, 0.0), H, avail).mean(axis=1)[:, 1:]
-        v = Pz / Pz.sum(axis=1, keepdims=True)
-        for _ in range(iters):  # expectations = outcome (fixed point, damped)
-            P = el._probs(base + theta["gamma"] * np.log(np.clip(v, 1e-4, 1)), H, avail)
-            sh = P.mean(axis=1)[:, 1:]
+        Pz_full = el._probs(np.where(avail, a_, 0.0), H, avail)        # (W, n, J+1)
+        Pz_i = Pz_full[:, :, 1:]
+        base = (np.where(avail, a_, 0.0) + kappa[None, :] + theta["delta"] * inc)[:, None, :]
+        pz = Pz_i.mean(axis=1)
+        v = pz / pz.sum(axis=1, keepdims=True)
+        for it in range(iters):
+            expV, a, bonus = self._erst_kernel(theta, v, base, H, avail, Pz_i)
+            # marginal E_k = expV_k * (sum_j a_j + bonus * a_k)
+            E = expV * (a.sum(axis=2, keepdims=True) + bonus * a)
+            sh = E.mean(axis=1)
             sh = sh / sh.sum(axis=1, keepdims=True)
             v = 0.5 * v + 0.5 * sh
-        return P
+        P = np.concatenate([Pz_full[:, :, :1], E], axis=2)
+        if not return_joint:
+            return P
+        Jt = np.einsum("wnj,wnk->wjk", a, expV) / a.shape[1]
+        Jt[:, np.arange(Jt.shape[1]), np.arange(Jt.shape[1])] *= (1 + bonus)
+        return P, Jt
 
-    def split_from_model(self, theta, viability=None, el: Electorate | None = None,
-                         Pe: np.ndarray | None = None) -> pd.DataFrame:
+    def split_from_model(self, theta, el: Electorate | None = None, joint: np.ndarray | None = None) -> pd.DataFrame:
         """National Zweit -> Erst split matrix (% of Zweitstimme party) implied by the model."""
-        el = self.electorate if el is None else el
-        Pz = el.probabilities(self.alpha)[:, :, 1:]
-        Pe = (self.erst_probabilities(theta, viability, el=el) if Pe is None else Pe)[:, :, 1:]
+        if joint is None:
+            _, joint = self.erst_probabilities(theta, el=el, return_joint=True)
         w = self.wk_meta().reindex(self.alpha.index).eligible.to_numpy(dtype=float)
-        J = np.einsum("w,wnj,wnk->jk", w, Pz, Pe)
-        M = pd.DataFrame(J, index=self.parties, columns=self.parties)
+        M = pd.DataFrame(np.einsum("w,wjk->jk", w, joint), index=self.parties, columns=self.parties)
         return M.div(M.sum(axis=1), axis=0) * 100
 
     def fit_erst(self, maxiter: int = 150, w_split: float = 1.0, n_sub: int = 300, iters: int = 15):
@@ -192,20 +213,20 @@ class ElectionModel:
         el = self._draw_subset(n_sub)
 
         def unpack(x):
-            return {"delta": x[0], "gamma": x[1], "kappa": dict(zip(free, x[2:]))}
+            return {"delta": x[0], "gamma": x[1], "omega": x[2], "kappa": dict(zip(free, x[3:]))}
 
         def loss(x):
             th = unpack(x)
-            Pe = self.erst_probabilities(th, el=el, iters=iters)
+            Pe, joint = self.erst_probabilities(th, el=el, iters=iters, return_joint=True)
             sh = Pe.mean(axis=1)[:, 1:]
             sh = sh / sh.sum(axis=1, keepdims=True)
             l_wk = np.nanmean((sh - obs_p) ** 2) * 1e4      # in pp^2
-            M = self.split_from_model(th, el=el, Pe=Pe).loc[rows, cols].values
+            M = self.split_from_model(th, joint=joint).loc[rows, cols].values
             l_split = np.nanmean((M - S) ** 2)
             return l_wk + w_split * l_split
 
-        x0 = np.concatenate([[0.3, 0.5], np.zeros(len(free))])
-        bounds = [(-0.5, 1.5), (0.0, 1.0)] + [(-4, 4)] * len(free)
+        x0 = np.concatenate([[0.3, 0.5, 2.0], np.zeros(len(free))])
+        bounds = [(-0.5, 1.5), (0.0, 1.0), (0.0, 8.0)] + [(-4, 4)] * len(free)
         res = optimize.minimize(loss, x0, method="L-BFGS-B", bounds=bounds, options={"maxiter": maxiter})
         self.erst = unpack(res.x)
         self.fit_info["erst"] = res
@@ -262,6 +283,7 @@ def save_params(model: ElectionModel, path) -> None:
         "year": model.year, "parties": model.parties, "n": model.n, "k": model.k, "seed": model.seed,
         "tau": p.tau, "L": p.L.tolist(), "loadings": p.loadings.to_dict(orient="index"),
         "erst": {"delta": float(model.erst["delta"]), "gamma": float(model.erst["gamma"]),
+                 "omega": float(model.erst.get("omega", 0.0)),
                  "kappa": {k: float(v) for k, v in model.erst["kappa"].items()}},
     }
     with open(path, "w", encoding="utf-8") as fh:
