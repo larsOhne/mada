@@ -26,7 +26,7 @@ Note: even with the political weight the sample over-represents Grüne/Linke and
 AfD voters. Since we condition on vote choice and reweight to official results, this matters
 less, but within-party selection bias (more engaged voters) remains.
 
-### First results, 2025 (weighted by F1103_3)
+### First results, 2025 (de facto unweighted — F1103_3 is constant 1 in this release; see correction below)
 Second choice = highest-rated other party (ties split equally), % of each party's voters:
 
 | voted ↓ / 2nd → | Linke | BSW | SPD | Grüne | FDP | CDU/CSU | AfD |
