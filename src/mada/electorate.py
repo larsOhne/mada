@@ -105,6 +105,7 @@ class Electorate:
     seed: int = 0
     center: pd.Series | None = None
     scale: pd.Series | None = None
+    loading_map: dict[str, str] | None = None   # party -> loadings row (e.g. CDU, CSU -> "CDU/CSU")
     xi: np.ndarray = field(init=False, repr=False)
     f: np.ndarray = field(init=False, repr=False)
 
@@ -130,7 +131,8 @@ class Electorate:
     def heterogeneity(self, params: Params | None = None) -> np.ndarray:
         """Voter-specific part of utility, (n, J) — excludes valence."""
         p = self.params if params is None else params
-        lam = p.loadings.reindex(self.parties).fillna(0.0).values   # (J, k)
+        rows = [(self.loading_map or {}).get(q, q) for q in self.parties]
+        lam = p.loadings.reindex(rows).fillna(0.0).values           # (J, k)
         return self.xi @ p.L.T @ self.z.T + self.f @ lam.T + p.tau * self.eta
 
     @staticmethod
@@ -159,7 +161,7 @@ class Electorate:
         zero share in an area (not on the ballot) get alpha = -inf there.
         """
         H = self.heterogeneity(params)
-        S = shares.reindex(columns=self.options).fillna(0.0).values
+        S = shares.reindex(columns=self.options).fillna(0.0).to_numpy(dtype=float)
         avail = S[:, 1:] > 0
         logS = np.log(np.where(S > 0, S, 1.0))
         alpha = np.zeros((S.shape[0], len(self.parties))) if alpha0 is None else alpha0.copy()
@@ -203,12 +205,15 @@ class Electorate:
         among: Sequence[str] | None = None,
         weights: Sequence[float] | None = None,
         params: Params | None = None,
+        groups: dict[str, str] | None = None,
     ) -> pd.DataFrame:
         """Second-choice matrix (rows: first choice, cols: best other party in ``among``), in %.
 
         Uses the Plackett-Luce closed form: given voter draw i with option probabilities p,
         P(first = j, best of S \\ {j} = k) = p_j * p_k / sum_{l in S \\ {j}} p_l.
         Averaged over draws and areas (areas weighted by ``weights``, e.g. electorate size).
+        ``groups`` merges parties into reporting groups (e.g. CDU and CSU -> "CDU/CSU");
+        transitions within a group are dropped.
         """
         among = list(among or self.parties)
         P = self.probabilities(alpha, params)                       # (A, n, J+1)
@@ -221,9 +226,15 @@ class Electorate:
         joint = Ps[..., :, None] * Ps[..., None, :] / np.where(denom > 0, denom, np.inf)[..., :, None]
         m = len(among)
         joint[..., np.arange(m), np.arange(m)] = 0.0
-        J = np.einsum("a,aijk->jk", w, joint) / P.shape[1]
-        M = J / J.sum(axis=1, keepdims=True) * 100
-        return pd.DataFrame(M, index=among, columns=among)
+        J = pd.DataFrame(np.einsum("a,aijk->jk", w, joint) / P.shape[1], index=among, columns=among)
+        if groups:
+            g = [groups.get(q, q) for q in among]
+            J = J.groupby(g).sum().T.groupby(g).sum().T
+            for q in set(g):
+                J.loc[q, q] = 0.0
+            order = list(dict.fromkeys(g))
+            J = J.loc[order, order]
+        return J.div(J.sum(axis=1), axis=0) * 100
 
     def sample_utilities(self, alpha: pd.Series, rng=None, params: Params | None = None) -> pd.DataFrame:
         """Realised utilities for the voter draws in one area (n x options), for ballot rules."""
@@ -313,6 +324,8 @@ def fit_structural(
     maxiter: int = 300,
     seed: int = 0,
     method: str = "L-BFGS-B",
+    among: Sequence[str] | None = None,
+    groups: dict[str, str] | None = None,
 ) -> FitResult:
     """Fit L and affective loadings so the simulated second-choice matrix matches ``target``.
 
@@ -322,10 +335,11 @@ def fit_structural(
     row_weights: weight per row (e.g. sqrt of respondents per vote group).
     ridge:   L2 penalty on loadings (prefer spatial explanations).
     """
-    among = list(target.columns)
+    among = list(among or target.columns)
+    cols = list(target.columns)
     rows = list(target.index)
     rw = (pd.Series(1.0, index=rows) if row_weights is None else row_weights.reindex(rows).fillna(1.0)).values
-    T = target.loc[rows, among].values
+    T = target.loc[rows, cols].values
     mask = ~np.isnan(T)
     p0 = electorate.params
     n_tri = p0.n_structural
@@ -334,7 +348,8 @@ def fit_structural(
         # cold-started, tightly converged valence -> smooth, deterministic loss
         p = p0.from_vector(v)
         alpha = electorate.solve_valence(shares, p, tol=1e-11)
-        M = electorate.second_choice(alpha, among=among, weights=weights, params=p).loc[rows, among].values
+        M = electorate.second_choice(alpha, among=among, weights=weights, params=p,
+                                     groups=groups).loc[rows, cols].values
         err = np.where(mask, M - T, 0.0)
         return float((rw[:, None] * err ** 2).sum() / rw.sum()) + ridge * float((v[n_tri:] ** 2).sum())
 
@@ -344,6 +359,7 @@ def fit_structural(
     res = optimize.minimize(loss, x0, method=method, options={"maxiter": maxiter})
     p = p0.from_vector(res.x)
     alpha = electorate.solve_valence(shares, p)
-    fitted = electorate.second_choice(alpha, among=among, weights=weights, params=p).loc[rows, among]
+    fitted = electorate.second_choice(alpha, among=among, weights=weights, params=p,
+                                      groups=groups).loc[rows, cols]
     electorate.params = p
-    return FitResult(params=p, alpha=alpha, target=target.loc[rows, among], fitted=fitted, loss=res.fun, opt=res)
+    return FitResult(params=p, alpha=alpha, target=target.loc[rows, cols], fitted=fitted, loss=res.fun, opt=res)
