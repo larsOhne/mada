@@ -178,18 +178,21 @@ until successors are elected the caretaker CDU-led governments cast the votes.
   69 in 2019) and Bremerhaven (15), each with its own 5 % threshold – BIW's seats rest on Bremerhaven.
 - **Overhang / compensation.** Many Landtage exceed their regular size (BW 157 vs 120, NW 195 vs 181, BY 203
   vs 180, BE 153 vs 130). Sachsen 2019 has 119 of 120 seats (AfD list too short).
-  Threshold exemptions: SSW (SH), Sorbian lists (BB), 1 constituency (SH, BE, BB), 2 constituencies (SN);
-  FW won one seat in Sachsen 2024 via a constituency alone.
+  Threshold exemptions: SSW (SH), Sorbian/Wendish lists (BB), 1 constituency (BE, BB), 2 constituencies (SN;
+  Linke 2024 entered with 4.5 % via two Leipzig seats); none in RP and MV. FW won one seat in Sachsen 2024
+  through a constituency alone.
 - **Berlin.** The 26 Sep 2021 election was annulled and fully repeated on 12 Feb 2023 (same constituencies
   and lists); the 2021 rows are kept with status `annulled` and dropped by the loader unless
   `include_annulled=True`.
-- **Sachsen-Anhalt 2026** with a smaller Landtag (83 regular seats, 41 constituencies; 2021: 87/43
-  constituencies, actually 41 contested). Turnout/eligible definitions follow the official tables
-  (Bayern 2018 eligible voters from GERDA sums = "Stimmberechtigte", consistent with the official 72.3 %).
+- **Sachsen-Anhalt 2026** elected a smaller Landtag (83 regular seats, 41 constituencies; 2021: 87 regular,
+  97 actual). Turnout/eligible definitions follow the official tables (Bayern 2018 eligible voters from GERDA
+  sums = "Stimmberechtigte", consistent with the official 72.3 %).
 - Small parties: names as printed; first-vote-only lists and independents have no `second` row.
   Hamburg 2025 Wahlkreis votes in the reference table are 6 short of the official total (independents
   rounding in the source table).
 - **Not verified independently**: seat numbers other than ST 2026 and the GERDA-checked elections rely on
   Wikipedia (sums equal the official totals); the exact date BSW ministers in Thüringen moved to TG (taken as
-  the party foundation, 2026-09-06); the electoral-system short descriptions (apportionment methods,
-  exemptions) are summaries from the Wikipedia articles, not from the Landeswahlgesetze.
+  the party foundation, 2026-09-06); the electoral-system short descriptions are summaries – apportionment
+  method and exemptions were checked in the Wikipedia articles for SH, NI, NW, HE, RP, BW, BY, SL, BB, MV, SN,
+  ST, TH, HB (not HH, BE: from memory) and not against the Landeswahlgesetze; whether SH also exempts parties
+  winning a constituency was not confirmed and is not stated.
