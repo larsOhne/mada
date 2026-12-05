@@ -13,3 +13,4 @@ source, URL, question wording and caveats. See docs/research_second_preferences.
 | `infratest_net_flows_btw2025.csv` | infratest dimap net flows 2025 | net only |
 | `rws_split_pct_{2017,2021,2025}.csv` | official Erst-×Zweitstimme split (% of Zweitstimme party), national, from Repräsentative Wahlstatistik | official, weak proxy for 2nd preference |
 | `landtag_results.csv`, `landtag_elections.csv`, `state_governments.csv`, `state_governments_history.csv` | Landtagswahl results (latest + previous per Land, state level), current state governments + Bundesrat votes, cabinets since 2013 — see docs/data_state_elections.md | Wikipedia tables verified against GERDA/official files; governments from Wikipedia cabinet articles (Dec 2026) |
+| `party_positions.csv` | Parteipositionen je Wahl (econ, galtan, pop; 0–10) aus CHES + Wahl-O-Mat, siehe docs/parteipositionen.md | Experten­urteil; Kleinparteien ±2 |
