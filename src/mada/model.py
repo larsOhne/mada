@@ -21,13 +21,17 @@ from scipy import optimize
 
 from .electorate import ABSTAIN, OTHER, Electorate, Params, fit_structural
 from .positions import party_positions
-from .seats import ElectionResult
+from .seats import MINORITY_PARTIES, ElectionResult
 from .targets import constituency_table, split_matrix
 
 UNION = "CDU/CSU"
 GROUPS = {"CDU": UNION, "CSU": UNION}
 NAME_FIX = {"PIRATEN": "Piraten"}
 TARGET_DIR = "data/reference/targets"
+
+# Positions for parties without CHES / Wahl-O-Mat coverage (assumptions, documented in
+# docs/wählermodell.md). SSW: centre-left, pro-European regional minority party.
+FALLBACK_POSITIONS = {"SSW": {"econ": 3.5, "galtan": 3.0, "pop": 3.0}}
 
 
 def _norm(p: str) -> str:
@@ -57,7 +61,11 @@ class ElectionModel:
         nat = ct.groupby("party").zweit_votes.sum()
         valid = ct.drop_duplicates("wk").valid_zweit.sum()
         pos = party_positions(year)
-        main = [p for p in nat.index if nat[p] / valid >= min_share and p in pos.index]
+        for p, v in FALLBACK_POSITIONS.items():
+            if p not in pos.index:
+                pos.loc[p] = pd.Series(v)
+        main = [p for p in nat.index if (nat[p] / valid >= min_share or p in MINORITY_PARTIES)
+                and p in pos.index]
         order = ["Linke", "BSW", "SPD", "Grüne", "FDP", "CDU", "CSU", "AfD"]
         parties = [p for p in order if p in main] + sorted(p for p in main if p not in order) + [OTHER]
         m = cls(year=year, parties=parties, table=ct, positions=pos.reindex(parties), n=n, k=k, seed=seed)
@@ -93,13 +101,21 @@ class ElectionModel:
         return sc.astype(float), np.sqrt(n.rename(index=_norm).reindex(sc.index).fillna(1))
 
     # ------------------------------------------------------------------- fit
-    def fit_structural(self, ridge: float = 0.02, maxiter: int = 300):
+    def fit_structural(self, ridge: float = 0.02, maxiter: int = 300, n_struct: int = 1000):
+        """Fit spatial scale, idiosyncratic tastes and affective loadings to the CSES
+        second-choice matrix (on Land-level shares and ``n_struct`` voter draws for speed)."""
         target, rw = self.survey_target()
         land = self.shares(level="land")
         w = self.wk_meta().groupby("land").eligible.sum().reindex(land.index).to_numpy(dtype=float)
         among = [p for p in self.parties if GROUPS.get(p, p) in target.columns]
-        res = fit_structural(self.electorate, land, target, row_weights=rw, weights=w,
+        el = self.electorate
+        small = Electorate(el.parties, el.positions, el.params, n=min(n_struct, el.n), seed=self.seed + 1,
+                           center=el.positions.reindex(el.parties).mean(),
+                           scale=el.positions.reindex(el.parties).std(ddof=0).replace(0, 1),
+                           loading_map=el.loading_map)
+        res = fit_structural(small, land, target, row_weights=rw, weights=w,
                              ridge=ridge, maxiter=maxiter, among=among, groups=GROUPS)
+        el.params = res.params
         self.fit_info["structural"] = res
         return res
 
@@ -211,3 +227,36 @@ class ElectionModel:
         valid_z = int(round(zweit.drop(columns=[ABSTAIN]).sum().sum()))
         return ElectionResult(zweit=land, valid_zweit=valid_z, winners=winners,
                               zweit_wk=zp, year=self.year)
+
+
+# ---------------------------------------------------------------------------
+# Persistence
+# ---------------------------------------------------------------------------
+
+def save_params(model: ElectionModel, path) -> None:
+    """Store calibrated structural + Erststimme parameters as JSON (valence is re-solved on load)."""
+    import json
+    p = model.electorate.params
+    out = {
+        "year": model.year, "parties": model.parties, "n": model.n, "k": model.k, "seed": model.seed,
+        "tau": p.tau, "L": p.L.tolist(), "loadings": p.loadings.to_dict(orient="index"),
+        "erst": {"delta": float(model.erst["delta"]), "gamma": float(model.erst["gamma"]),
+                 "kappa": {k: float(v) for k, v in model.erst["kappa"].items()}},
+    }
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+
+
+def load_model(path, n: int | None = None) -> ElectionModel:
+    """Rebuild a calibrated model from :func:`save_params` output (re-solves Wahlkreis valence)."""
+    import json
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    m = ElectionModel.build(d["year"], n=n or d["n"], k=d["k"], seed=d["seed"])
+    if m.parties != d["parties"]:
+        raise ValueError(f"party set changed: {m.parties} vs {d['parties']}")
+    lo = pd.DataFrame.from_dict(d["loadings"], orient="index")
+    m.electorate.params = Params(L=np.array(d["L"]), loadings=lo, tau=d["tau"])
+    m.erst = d["erst"]
+    m.fit_valence()
+    return m
