@@ -1,0 +1,84 @@
+# State governments (cabinets) in office at any time since 2013-01-01, one row per cabinet or coalition change.
+# government_parties: '+'-separated, head-of-government party first (TG = Thüringen gerecht, BSW split-off 2026).
+# start = cabinet took office (Wikipedia cabinet infobox 'Beginn'); end = start of the next row (empty = in office
+# on 2026-12-05). Mid-term coalition breakups that changed Bundesrat behaviour are split into separate rows (note).
+# Source: de.wikipedia.org cabinet articles via the 'Navigationsleiste Landesregierungen' templates, retrieved 2026-12-05.
+land_id,land,cabinet,minister_president,mp_party,government_parties,start,end,note,source_url
+1,Schleswig-Holstein,Kabinett Albig,Torsten Albig,SPD,SPD+Grüne+SSW,2012-06-12,2017-06-28,,https://de.wikipedia.org/wiki/Kabinett_Albig
+1,Schleswig-Holstein,Kabinett Günther I,Daniel Günther,CDU,CDU+Grüne+FDP,2017-06-28,2022-06-29,,https://de.wikipedia.org/wiki/Kabinett_G%C3%BCnther_I
+1,Schleswig-Holstein,Kabinett Günther II,Daniel Günther,CDU,CDU+Grüne,2022-06-29,,,https://de.wikipedia.org/wiki/Kabinett_G%C3%BCnther_II
+2,Hamburg,Senat Scholz I,Olaf Scholz,SPD,SPD,2011-03-07,2015-04-15,,https://de.wikipedia.org/wiki/Senat_Scholz_I
+2,Hamburg,Senat Scholz II,Olaf Scholz,SPD,SPD+Grüne,2015-04-15,2018-03-28,,https://de.wikipedia.org/wiki/Senat_Scholz_II
+2,Hamburg,Senat Tschentscher I,Peter Tschentscher,SPD,SPD+Grüne,2018-03-28,2020-06-10,,https://de.wikipedia.org/wiki/Senat_Tschentscher_I
+2,Hamburg,Senat Tschentscher II,Peter Tschentscher,SPD,SPD+Grüne,2020-06-10,2025-05-07,,https://de.wikipedia.org/wiki/Senat_Tschentscher_II
+2,Hamburg,Senat Tschentscher III,Peter Tschentscher,SPD,SPD+Grüne,2025-05-07,,,https://de.wikipedia.org/wiki/Senat_Tschentscher_III
+3,Niedersachsen,Kabinett McAllister,David McAllister,CDU,CDU+FDP,2010-07-01,2013-02-19,,https://de.wikipedia.org/wiki/Kabinett_McAllister
+3,Niedersachsen,Kabinett Weil I,Stephan Weil,SPD,SPD+Grüne,2013-02-19,2017-11-22,,https://de.wikipedia.org/wiki/Kabinett_Weil_I
+3,Niedersachsen,Kabinett Weil II,Stephan Weil,SPD,SPD+CDU,2017-11-22,2022-11-08,,https://de.wikipedia.org/wiki/Kabinett_Weil_II
+3,Niedersachsen,Kabinett Weil III,Stephan Weil,SPD,SPD+Grüne,2022-11-08,2025-05-20,,https://de.wikipedia.org/wiki/Kabinett_Weil_III
+3,Niedersachsen,Kabinett Lies,Olaf Lies,SPD,SPD+Grüne,2025-05-20,,,https://de.wikipedia.org/wiki/Kabinett_Lies
+4,Bremen,Senat Böhrnsen III,Jens Böhrnsen,SPD,SPD+Grüne,2011-06-30,2015-07-15,,https://de.wikipedia.org/wiki/Senat_B%C3%B6hrnsen_III
+4,Bremen,Senat Sieling,Carsten Sieling,SPD,SPD+Grüne,2015-07-15,2019-08-15,,https://de.wikipedia.org/wiki/Senat_Sieling
+4,Bremen,Senat Bovenschulte I,Andreas Bovenschulte,SPD,SPD+Grüne+Linke,2019-08-15,2023-07-05,,https://de.wikipedia.org/wiki/Senat_Bovenschulte_I
+4,Bremen,Senat Bovenschulte II,Andreas Bovenschulte,SPD,SPD+Grüne+Linke,2023-07-05,,,https://de.wikipedia.org/wiki/Senat_Bovenschulte_II
+5,Nordrhein-Westfalen,Kabinett Kraft II,Hannelore Kraft,SPD,SPD+Grüne,2012-06-20,2017-06-30,,https://de.wikipedia.org/wiki/Kabinett_Kraft_II
+5,Nordrhein-Westfalen,Kabinett Laschet,Armin Laschet,CDU,CDU+FDP,2017-06-30,2021-10-28,,https://de.wikipedia.org/wiki/Kabinett_Laschet
+5,Nordrhein-Westfalen,Kabinett Wüst I,Hendrik Wüst,CDU,CDU+FDP,2021-10-28,2022-06-29,,https://de.wikipedia.org/wiki/Kabinett_W%C3%BCst_I
+5,Nordrhein-Westfalen,Kabinett Wüst II,Hendrik Wüst,CDU,CDU+Grüne,2022-06-29,,,https://de.wikipedia.org/wiki/Kabinett_W%C3%BCst_II
+6,Hessen,Kabinett Bouffier I,Volker Bouffier,CDU,CDU+FDP,2010-08-31,2014-01-18,,https://de.wikipedia.org/wiki/Kabinett_Bouffier_I
+6,Hessen,Kabinett Bouffier II,Volker Bouffier,CDU,CDU+Grüne,2014-01-18,2019-01-18,,https://de.wikipedia.org/wiki/Kabinett_Bouffier_II
+6,Hessen,Kabinett Bouffier III,Volker Bouffier,CDU,CDU+Grüne,2019-01-18,2022-05-31,,https://de.wikipedia.org/wiki/Kabinett_Bouffier_III
+6,Hessen,Kabinett Rhein I,Boris Rhein,CDU,CDU+Grüne,2022-05-31,2024-01-18,,https://de.wikipedia.org/wiki/Kabinett_Rhein_I
+6,Hessen,Kabinett Rhein II,Boris Rhein,CDU,CDU+SPD,2024-01-18,,,https://de.wikipedia.org/wiki/Kabinett_Rhein_II
+7,Rheinland-Pfalz,Kabinett Beck V,Kurt Beck,SPD,SPD+Grüne,2011-05-18,2013-01-16,,https://de.wikipedia.org/wiki/Kabinett_Beck_V
+7,Rheinland-Pfalz,Kabinett Dreyer I,Malu Dreyer,SPD,SPD+Grüne,2013-01-16,2016-05-18,,https://de.wikipedia.org/wiki/Kabinett_Dreyer_I
+7,Rheinland-Pfalz,Kabinett Dreyer II,Malu Dreyer,SPD,SPD+Grüne+FDP,2016-05-18,2021-05-18,,https://de.wikipedia.org/wiki/Kabinett_Dreyer_II
+7,Rheinland-Pfalz,Kabinett Dreyer III,Malu Dreyer,SPD,SPD+Grüne+FDP,2021-05-18,2024-07-10,,https://de.wikipedia.org/wiki/Kabinett_Dreyer_III
+7,Rheinland-Pfalz,Kabinett Schweitzer,Alexander Schweitzer,SPD,SPD+Grüne+FDP,2024-07-10,2026-05-18,,https://de.wikipedia.org/wiki/Kabinett_Schweitzer
+7,Rheinland-Pfalz,Kabinett Schnieder,Gordon Schnieder,CDU,CDU+SPD,2026-05-18,,,https://de.wikipedia.org/wiki/Kabinett_Schnieder
+8,Baden-Württemberg,Kabinett Kretschmann I,Winfried Kretschmann,Grüne,Grüne+SPD,2011-05-12,2016-05-12,,https://de.wikipedia.org/wiki/Kabinett_Kretschmann_I
+8,Baden-Württemberg,Kabinett Kretschmann II,Winfried Kretschmann,Grüne,Grüne+CDU,2016-05-12,2021-05-12,,https://de.wikipedia.org/wiki/Kabinett_Kretschmann_II
+8,Baden-Württemberg,Kabinett Kretschmann III,Winfried Kretschmann,Grüne,Grüne+CDU,2021-05-12,2026-05-13,,https://de.wikipedia.org/wiki/Kabinett_Kretschmann_III
+8,Baden-Württemberg,Kabinett Özdemir,Cem Özdemir,Grüne,Grüne+CDU,2026-05-13,,,https://de.wikipedia.org/wiki/Kabinett_%C3%96zdemir
+9,Bayern,Kabinett Seehofer I,Horst Seehofer,CSU,CSU+FDP,2008-10-30,2013-10-10,,https://de.wikipedia.org/wiki/Kabinett_Seehofer_I
+9,Bayern,Kabinett Seehofer II,Horst Seehofer,CSU,CSU,2013-10-10,2018-03-21,,https://de.wikipedia.org/wiki/Kabinett_Seehofer_II
+9,Bayern,Kabinett Söder I,Markus Söder,CSU,CSU,2018-03-21,2018-11-06,,https://de.wikipedia.org/wiki/Kabinett_S%C3%B6der_I
+9,Bayern,Kabinett Söder II,Markus Söder,CSU,CSU+FW,2018-11-06,2023-10-31,,https://de.wikipedia.org/wiki/Kabinett_S%C3%B6der_II
+9,Bayern,Kabinett Söder III,Markus Söder,CSU,CSU+FW,2023-10-31,,,https://de.wikipedia.org/wiki/Kabinett_S%C3%B6der_III
+10,Saarland,Kabinett Kramp-Karrenbauer II,Annegret Kramp-Karrenbauer,CDU,CDU+SPD,2012-05-09,2017-05-17,,https://de.wikipedia.org/wiki/Kabinett_Kramp-Karrenbauer_II
+10,Saarland,Kabinett Kramp-Karrenbauer III,Annegret Kramp-Karrenbauer,CDU,CDU+SPD,2017-05-17,2018-03-01,,https://de.wikipedia.org/wiki/Kabinett_Kramp-Karrenbauer_III
+10,Saarland,Kabinett Hans,Tobias Hans,CDU,CDU+SPD,2018-03-01,2022-04-25,,https://de.wikipedia.org/wiki/Kabinett_Hans
+10,Saarland,Kabinett Rehlinger,Anke Rehlinger,SPD,SPD,2022-04-25,,,https://de.wikipedia.org/wiki/Kabinett_Rehlinger
+11,Berlin,Senat Wowereit IV,Klaus Wowereit,SPD,SPD+CDU,2011-11-24,2014-12-11,,https://de.wikipedia.org/wiki/Senat_Wowereit_IV
+11,Berlin,Senat Müller I,Michael Müller,SPD,SPD+CDU,2014-12-11,2016-12-08,,https://de.wikipedia.org/wiki/Senat_M%C3%BCller_I
+11,Berlin,Senat Müller II,Michael Müller,SPD,SPD+Grüne+Linke,2016-12-08,2021-12-21,,https://de.wikipedia.org/wiki/Senat_M%C3%BCller_II
+11,Berlin,Senat Giffey,Franziska Giffey,SPD,SPD+Grüne+Linke,2021-12-21,2023-04-27,,https://de.wikipedia.org/wiki/Senat_Giffey
+11,Berlin,Senat Wegner,Kai Wegner,CDU,CDU+SPD,2023-04-27,,caretaker (geschäftsführend) since 2026-10-29 after the 2026 election,https://de.wikipedia.org/wiki/Senat_Wegner
+12,Brandenburg,Kabinett Platzeck III,Matthias Platzeck,SPD,SPD+Linke,2009-11-06,2013-08-28,,https://de.wikipedia.org/wiki/Kabinett_Platzeck_III
+12,Brandenburg,Kabinett Woidke I,Dietmar Woidke,SPD,SPD+Linke,2013-08-28,2014-11-05,,https://de.wikipedia.org/wiki/Kabinett_Woidke_I
+12,Brandenburg,Kabinett Woidke II,Dietmar Woidke,SPD,SPD+Linke,2014-11-05,2019-11-20,,https://de.wikipedia.org/wiki/Kabinett_Woidke_II
+12,Brandenburg,Kabinett Woidke III,Dietmar Woidke,SPD,SPD+CDU+Grüne,2019-11-20,2024-11-22,,https://de.wikipedia.org/wiki/Kabinett_Woidke_III
+12,Brandenburg,Kabinett Woidke III,Dietmar Woidke,SPD,SPD+CDU,2024-11-22,2024-12-11,Grüne left the coalition on 2024-11-22 (caretaker until Woidke IV),https://de.wikipedia.org/wiki/Kabinett_Woidke_III
+12,Brandenburg,Kabinett Woidke IV,Dietmar Woidke,SPD,SPD+BSW,2024-12-11,2026-01-06,,https://de.wikipedia.org/wiki/Kabinett_Woidke_IV
+12,Brandenburg,Kabinett Woidke IV,Dietmar Woidke,SPD,SPD,2026-01-06,2026-03-18,BSW coalition ended 2026-01-06; SPD minority government until Woidke V,https://de.wikipedia.org/wiki/Kabinett_Woidke_IV
+12,Brandenburg,Kabinett Woidke V,Dietmar Woidke,SPD,SPD+CDU,2026-03-18,,,https://de.wikipedia.org/wiki/Kabinett_Woidke_V
+13,Mecklenburg-Vorpommern,Kabinett Sellering II,Erwin Sellering,SPD,SPD+CDU,2011-10-25,2016-11-01,,https://de.wikipedia.org/wiki/Kabinett_Sellering_II
+13,Mecklenburg-Vorpommern,Kabinett Sellering III,Erwin Sellering,SPD,SPD+CDU,2016-11-01,2017-07-04,,https://de.wikipedia.org/wiki/Kabinett_Sellering_III
+13,Mecklenburg-Vorpommern,Kabinett Schwesig I,Manuela Schwesig,SPD,SPD+CDU,2017-07-04,2021-11-15,,https://de.wikipedia.org/wiki/Kabinett_Schwesig_I
+13,Mecklenburg-Vorpommern,Kabinett Schwesig II,Manuela Schwesig,SPD,SPD+Linke,2021-11-15,2026-11-16,,https://de.wikipedia.org/wiki/Kabinett_Schwesig_II
+13,Mecklenburg-Vorpommern,Kabinett Schwesig III,Manuela Schwesig,SPD,SPD+Grüne+Linke,2026-11-16,,,https://de.wikipedia.org/wiki/Kabinett_Schwesig_III
+14,Sachsen,Kabinett Tillich II,Stanislaw Tillich,CDU,CDU+FDP,2009-09-30,2014-11-13,,https://de.wikipedia.org/wiki/Kabinett_Tillich_II
+14,Sachsen,Kabinett Tillich III,Stanislaw Tillich,CDU,CDU+SPD,2014-11-13,2017-12-13,,https://de.wikipedia.org/wiki/Kabinett_Tillich_III
+14,Sachsen,Kabinett Kretschmer I,Michael Kretschmer,CDU,CDU+SPD,2017-12-13,2019-12-20,,https://de.wikipedia.org/wiki/Kabinett_Kretschmer_I
+14,Sachsen,Kabinett Kretschmer II,Michael Kretschmer,CDU,CDU+SPD+Grüne,2019-12-20,2024-12-19,,https://de.wikipedia.org/wiki/Kabinett_Kretschmer_II
+14,Sachsen,Kabinett Kretschmer III,Michael Kretschmer,CDU,CDU+SPD,2024-12-19,,minority government,https://de.wikipedia.org/wiki/Kabinett_Kretschmer_III
+15,Sachsen-Anhalt,Kabinett Haseloff I,Reiner Haseloff,CDU,CDU+SPD,2011-04-19,2016-04-25,,https://de.wikipedia.org/wiki/Kabinett_Haseloff_I
+15,Sachsen-Anhalt,Kabinett Haseloff II,Reiner Haseloff,CDU,CDU+SPD+Grüne,2016-04-25,2021-09-16,,https://de.wikipedia.org/wiki/Kabinett_Haseloff_II
+15,Sachsen-Anhalt,Kabinett Haseloff III,Reiner Haseloff,CDU,CDU+SPD+FDP,2021-09-16,2026-01-28,,https://de.wikipedia.org/wiki/Kabinett_Haseloff_III
+15,Sachsen-Anhalt,Kabinett Schulze,Sven Schulze,CDU,CDU+SPD+FDP,2026-01-28,,caretaker (geschäftsführend) since 2026-10-06 after the 2026 election,https://de.wikipedia.org/wiki/Kabinett_Schulze
+16,Thüringen,Kabinett Lieberknecht,Christine Lieberknecht,CDU,CDU+SPD,2009-11-04,2014-12-05,,https://de.wikipedia.org/wiki/Kabinett_Lieberknecht
+16,Thüringen,Kabinett Ramelow I,Bodo Ramelow,Linke,Linke+SPD+Grüne,2014-12-05,2020-02-05,,https://de.wikipedia.org/wiki/Kabinett_Ramelow_I
+16,Thüringen,Kemmerich (geschäftsführend),Thomas Kemmerich,FDP,FDP,2020-02-05,2020-03-04,"elected with AfD votes, resigned 2020-02-08; acting without ministers until 2020-03-04",https://de.wikipedia.org/wiki/Regierungskrise_in_Th%C3%BCringen_2020
+16,Thüringen,Kabinett Ramelow II,Bodo Ramelow,Linke,Linke+SPD+Grüne,2020-03-04,2024-12-12,minority government,https://de.wikipedia.org/wiki/Kabinett_Ramelow_II
+16,Thüringen,Kabinett Voigt,Mario Voigt,CDU,CDU+SPD+BSW,2024-12-12,2026-09-06,formed as CDU+BSW+SPD (minority: 44 of 88 seats),https://de.wikipedia.org/wiki/Kabinett_Voigt
+16,Thüringen,Kabinett Voigt,Mario Voigt,CDU,CDU+SPD+TG,2026-09-06,,BSW Thüringen ministers/MPs founded Thüringen gerecht (TG) on 2026-09-06; minority government (44 of 88 seats),https://de.wikipedia.org/wiki/Kabinett_Voigt

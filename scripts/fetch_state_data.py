@@ -21,6 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "states"
 
 GERDA = "https://media.githubusercontent.com/media/awiedem/german_election_data/main/data/state_elections"
+BW = "https://wahlen.statistik-bw.de"
+RLP = "https://www.wahlen.rlp.de/fileadmin/wahlen.rlp.de/dokumente-wahlen/ltw/Ergebnisdateien"
+ST = "https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt26/downloads"
+BE = "https://www.wahlen-berlin.de/wahlen"
 
 SOURCES: dict[str, str] = {
     # GERDA, unharmonized (original boundaries). Shares of valid votes + counts; all Länder.
@@ -36,6 +40,30 @@ SOURCES: dict[str, str] = {
     "gerda/metadata/source_limitations.csv": f"{GERDA}/metadata/source_limitations.csv",
     "gerda/metadata/state_party_columns.csv": f"{GERDA}/metadata/state_party_columns.csv",
     "gerda/metadata/postal_allocation_rules.csv": f"{GERDA}/metadata/postal_allocation_rules.csv",
+    # --- Official open data (Landeswahlleiter / statistical offices) ---
+    # Baden-Württemberg 2026: Wahlkreis + Gemeinde rows, Erst-/Zweitstimmen (D*/F* = party columns)
+    "bw/ltw26-ergebnisse.csv": f"{BW}/ltw26/ltw26-ergebnisse.csv",
+    "bw/ltw26-gewaehlte.csv": f"{BW}/ltw26/ltw26-gewaehlte.csv",
+    "bw/ltw26-Datensatzbeschreibung.pdf": f"{BW}/ltw26/Hinweise-Datensatzbeschreibung.pdf",
+    # Rheinland-Pfalz 2026: Wahlkreise, Verbandsgemeinden, Stimmbezirke; 2021 all levels in one workbook
+    "rp/LW_2026_Wahlkreise.xlsx": f"{RLP}/2026/Endgueltiges_Ergebnis_LW_2026_Wahlkreise.xlsx",
+    "rp/LW_2026_VG_VfG_KS.xlsx": f"{RLP}/2026/Endgueltiges_Ergebnis_LW_2026_VG_VfG_KS.xlsx",
+    "rp/LW_2026_Stimmbezirke.csv": f"{RLP}/2026/LW_2026_Endergebnis_Stimmbezirksebene.csv",
+    "rp/LW2021_Endgueltiges_Ergebnis.xlsx": f"{RLP}/2021/LW2021_Endgueltiges_Ergebnis.xlsx",
+    # Sachsen-Anhalt 2026: Land/Wahlkreise/Kreise, Gemeinden, seat allocation (UTF-8, ';')
+    "st/Ergebnisse_Land_RKR_WKR_LT_2026.csv": f"{ST}/Ergebnisse_Land_RKR_WKR_LT_2026.csv",
+    "st/Ergebnisse_Gemeinden_LT_2026.csv": f"{ST}/Ergebnisse_Gemeinden_LT_2026.csv",
+    "st/Sitzverteilung_LT_2026.csv": f"{ST}/Sitzverteilung_LT_2026.csv",
+    "st/DSB_LT_2026.pdf": f"{ST}/DSB_LT_2026.pdf",
+    # Berlin: Abgeordnetenhaus + BVV results per Wahlbezirk (2026 not in GERDA yet)
+    "be/DL_BE_AGHBVV2026.xlsx": f"{BE}/BE2026/Afspraes/AGH/DL/DL_BE_AGHBVV2026.xlsx",
+    "be/DL_BE_AGHBVV2023.xlsx": f"{BE}/BE2023/AFSPRAES/agh/DL/DL_BE_AGHBVV2023.xlsx",
+    # Nordrhein-Westfalen: earlier elections (LTW/BTW/EW/KW) recomputed on 2022 Landtagswahlkreise
+    "nw/LW22_Ergebnisse_frueherer_Wahlen.csv":
+        "https://www.wahlergebnisse.nrw/landtagswahlen/2022/LW22_Ergebnisse_fr%C3%BCherer_Wahlen.csv",
+    # Population by Land (Zensus-2022-based, 31.12.2024) for Bundesrat votes (Art. 51(2) GG)
+    "destatis/02-bundeslaender.xlsx": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/"
+        "Gemeindeverzeichnis/Administrativ/02-bundeslaender.xlsx?__blob=publicationFile",
     "gerda/README_final.md": "https://raw.githubusercontent.com/awiedem/german_election_data/main/data/state_elections/final/README.md",
 }
 
