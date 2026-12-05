@@ -34,6 +34,13 @@ LEVELS = {"Bund": "Bund", "Land": "Land", "Wahlkreis": "Wahlkreis"}
 _PREAMBLE_LINES = 9  # header is on line 10
 
 
+GROUP_TYPES = {
+    "Partei": "party",
+    "Einzelbewerber/Wählergruppe": "independent",
+    "System-Gruppe": "system",
+}
+
+
 def normalize_party(name: str) -> str:
     """Return mada's short party name for an official group name."""
     if not isinstance(name, str):
@@ -63,7 +70,8 @@ def load_kerg2(path: str | Path, include_system: bool = False) -> pd.DataFrame:
     Returns
     -------
     DataFrame with columns ``year, level, area_id, area_name, parent_id,
-    party, vote, votes, pct`` (plus ``elected`` – the party of the seated
+    party, group_type, vote, votes, pct`` (``group_type`` is "party",
+    "independent" or "system"; plus ``elected`` – the party of the seated
     constituency winner, or "–" if the winner was not seated – when the
     file has a ``Gewählt`` column, i.e. 2025 onwards).
     """
@@ -88,6 +96,7 @@ def load_kerg2(path: str | Path, include_system: bool = False) -> pd.DataFrame:
             "area_name": raw["Gebietsname"].str.strip(),
             "parent_id": pd.to_numeric(raw["UegGebietsnummer"], errors="coerce").astype("Int64"),
             "party": raw["Gruppenname"].map(normalize_party),
+            "group_type": raw["Gruppenart"].map(GROUP_TYPES).fillna("other"),
             "vote": pd.to_numeric(raw["Stimme"], errors="coerce").astype("Int64"),
             "votes": _to_float(raw["Anzahl"]).astype("Int64"),
             "pct": _to_float(raw["Prozent"]),

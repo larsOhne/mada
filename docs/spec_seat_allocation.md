@@ -86,3 +86,17 @@ counted Zweitstimmen 42,833,356; divisor 68,100.
 **2021 original** (736 seats): SPD 206, CDU 152, Grüne 118, FDP 92, AfD 83, CSU 45, Linke 39 (4.9 %, via 3 Direktmandate), SSW 1.
 Counted Zweitstimmen 42,436,276. Note: bundeswahlleiterin.de now shows post-Berlin-repeat (Feb 2024) figures (FDP 91, total 735).
 2021 post-repeat votes under 2025 law: 630 seats, 28 unseated winners — CDU 130, SPD 177, Grüne 101, FDP 79, AfD 72, CSU 36, Linke 34, SSW 1 (divisor 67,250).
+
+## Implementation status
+`src/mada/seats.py` implements `allocate_2025` (current law, with reform parameters: size,
+threshold, min_direct, method, joint_threshold, majority_clause) and `allocate_2020`
+(2020 law; `mean_rule=False, max_unbalanced=0` → 2013/17 rules). `tests/test_seats.py` checks,
+from raw kerg2 vote counts, exact agreement with:
+- 2025 under current law: party seats, the 23 unseated constituency winners (one-to-one with the
+  official `Gewählt` column), sample Landeslisten seats;
+- 2025 votes under 2020 law: 633 seats;
+- 2021 original under 2020 law: 736 seats incl. 3 unbalanced CSU overhangs, Linke via Grundmandate;
+- 2021 (post-Berlin-repeat) under current law: 630 seats, 28 unseated winners.
+Not yet validated: 2013/2017 rules (needs 2013/2017 population figures), independent-winner
+handling (no independent won in 2013-2025; Zweitstimmen of their voters are removed by a
+proportional approximation).

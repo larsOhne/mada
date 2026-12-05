@@ -21,15 +21,12 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 from mada import viz  # noqa: E402
 from mada.data import constituency_winners, land_names, load_kerg2, vote_shares  # noqa: E402
+from mada.seats import POPULATION, allocate_2020, allocate_2025, result_from_kerg2  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 
 MAIN_PARTIES = ["CDU", "CSU", "SPD", "AfD", "Grüne", "FDP", "Linke", "BSW", "FW"]
-
-SEATS_2025 = {"CDU": 164, "AfD": 152, "SPD": 120, "Grüne": 85, "Linke": 64, "CSU": 44, "SSW": 1}
-SEATS_2021 = {"SPD": 206, "CDU": 152, "Grüne": 118, "FDP": 92, "AfD": 83, "CSU": 45,
-              "Linke": 39, "SSW": 1}
 
 SOURCE = "Quelle: Die Bundeswahlleiterin (endgültiges Ergebnis) · Darstellung: mada"
 
@@ -46,6 +43,14 @@ def main() -> int:
     d21 = load_kerg2(RAW / "bwl" / "btw21w_kerg2.csv")
     s25 = vote_shares(d25, keep=MAIN_PARTIES)
     s21 = vote_shares(d21, keep=[p for p in MAIN_PARTIES if p != "BSW"])
+
+    # Seats computed from raw votes (validated against the official results in tests/test_seats.py):
+    # 2025 under current law; 2021 = the original 736-seat parliament under the 2020 law.
+    SEATS_2025 = allocate_2025(result_from_kerg2(
+        load_kerg2(RAW / "bwl" / "btw25_kerg2.csv", include_system=True))).seats.to_dict()
+    SEATS_2021 = allocate_2020(result_from_kerg2(
+        load_kerg2(RAW / "bwl" / "all_years" / "btw2021_kerg2.csv", include_system=True)),
+        POPULATION[2021]).seats.to_dict()
 
     def save(fig, name):
         path = out / f"{name}.png"

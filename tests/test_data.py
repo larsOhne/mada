@@ -24,8 +24,8 @@ def d25():
 
 
 def test_load_kerg2_columns(d25):
-    assert list(d25.columns[:9]) == ["year", "level", "area_id", "area_name", "parent_id",
-                                     "party", "vote", "votes", "pct"]
+    assert list(d25.columns[:10]) == ["year", "level", "area_id", "area_name", "parent_id",
+                                      "party", "group_type", "vote", "votes", "pct"]
     assert set(d25["level"]) == {"Bund", "Land", "Wahlkreis"}
     assert (d25["year"] == 2025).all()
 
