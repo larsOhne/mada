@@ -1,0 +1,23 @@
+system,name,category,Linke,BSW,SPD,Grüne,SSW,FDP,CDU,CSU,FW,AfD,Sonstige,total
+current,Geltendes Recht (2025),Geltendes Recht & Varianten,64,0,120,85,1,0,164,44,0,152,0,630
+t4,Hürde 4 %,Geltendes Recht & Varianten,58,33,108,76,1,29,149,39,0,137,0,630
+t3,Hürde 3 %,Geltendes Recht & Varianten,58,33,108,76,1,29,149,39,0,137,0,630
+t0,Ohne Hürde,Geltendes Recht & Varianten,55,31,104,73,1,27,142,38,10,131,18,630
+nogm,Ohne Grundmandatsklausel,Geltendes Recht & Varianten,64,0,120,85,1,0,164,44,0,152,0,630
+joint,Gemeinsame Hürde CDU/CSU,Geltendes Recht & Varianten,64,0,120,85,1,0,164,44,0,152,0,630
+dhondt,D'Hondt,Geltendes Recht & Varianten,64,0,120,85,1,0,165,43,0,152,0,630
+hare,Hare-Niemeyer,Geltendes Recht & Varianten,64,0,120,85,1,0,165,43,0,152,0,630
+backup,Ersatzstimme,Neue Stimmzettel,79,0,115,82,1,0,163,43,0,147,0,630
+ranked,Rangfolgewahl (Liste),Neue Stimmzettel,64,41,109,80,1,0,158,41,0,136,0,630
+law2020,Wahlrecht 2020,Frühere Wahlrechte & Überhang,62,0,117,83,1,0,161,46,0,148,0,618
+law2013,Wahlrecht 2013/17,Frühere Wahlrechte & Überhang,68,0,126,89,1,0,174,46,0,160,0,664
+overhang,"Alle Wahlkreissieger, Überhang ohne Ausgleich",Frühere Wahlrechte & Überhang,64,0,124,85,1,0,180,46,0,156,0,656
+graben,Grabenwahlsystem,Mehrheits- & Mischsysteme,38,0,112,58,1,0,225,69,0,127,0,630
+fptp,Relative Mehrheitswahl (UK),Mehrheits- & Mischsysteme,4,0,49,14,0,0,139,46,0,47,0,299
+irv,Integrierte Stichwahl (AUS),Mehrheits- & Mischsysteme,7,0,79,25,0,0,136,43,0,9,0,299
+tworound,Zwei Wahlgänge (FRA),Mehrheits- & Mischsysteme,5,0,101,23,0,0,119,41,0,10,0,299
+greek,Mehrheitsbonus (GRC),Mehrheits- & Mischsysteme,53,30,98,69,1,26,180,48,0,125,0,630
+regional,"Verhältniswahl je Land, D'Hondt (ESP)",Verhältniswahl-Varianten,57,27,110,74,1,22,155,39,4,141,0,630
+dk,"Bundesweite Verhältniswahl, 2 % (DNK/SWE)",Verhältniswahl-Varianten,58,33,108,76,1,29,149,39,0,137,0,630
+nl,Reine Verhältniswahl (NLD),Verhältniswahl-Varianten,55,31,104,73,0,27,143,38,9,132,18,630
+stv,Übertragbare Einzelstimme (IRL),Verhältniswahl-Varianten,42,2,126,86,0,0,170,47,0,157,0,630

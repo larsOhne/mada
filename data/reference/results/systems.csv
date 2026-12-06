@@ -1,0 +1,23 @@
+system,name,category,description
+current,Geltendes Recht (2025),Geltendes Recht & Varianten,"5 %-Hürde, Grundmandatsklausel (3), Zweitstimmendeckung, Sainte-Laguë, 630 Sitze"
+t4,Hürde 4 %,Geltendes Recht & Varianten,"wie geltendes Recht, Hürde 4 %"
+t3,Hürde 3 %,Geltendes Recht & Varianten,"wie geltendes Recht, Hürde 3 %"
+t0,Ohne Hürde,Geltendes Recht & Varianten,keine Sperrklausel; Kleinparteien zusammengefasst als „Sonstige“
+nogm,Ohne Grundmandatsklausel,Geltendes Recht & Varianten,nur 5 %-Hürde
+joint,Gemeinsame Hürde CDU/CSU,Geltendes Recht & Varianten,CDU und CSU gemeinsam an der Hürde gemessen
+dhondt,D'Hondt,Geltendes Recht & Varianten,Verteilung nach D'Hondt statt Sainte-Laguë
+hare,Hare-Niemeyer,Geltendes Recht & Varianten,Verteilung nach Hare-Niemeyer
+backup,Ersatzstimme,Neue Stimmzettel,Stimmen für Parteien unter der Hürde gehen an die nächstliebste Partei
+ranked,Rangfolgewahl (Liste),Neue Stimmzettel,"schwächste Partei unter der Hürde scheidet aus, Übertragung, neu zählen"
+law2020,Wahlrecht 2020,Frühere Wahlrechte & Überhang,"Überhang + Ausgleich, bis 3 unausgeglichene Überhänge (598 Basis)"
+law2013,Wahlrecht 2013/17,Frühere Wahlrechte & Überhang,voller Ausgleich aller Überhänge (598 Basis)
+overhang,"Alle Wahlkreissieger, Überhang ohne Ausgleich",Frühere Wahlrechte & Überhang,"Neuseeland-ähnlich: kein Wahlkreis verwaist, Überhänge bleiben"
+graben,Grabenwahlsystem,Mehrheits- & Mischsysteme,"299 Wahlkreissitze (relative Mehrheit) + 331 Listensitze (5 %), ohne Verrechnung"
+fptp,Relative Mehrheitswahl (UK),Mehrheits- & Mischsysteme,"nur 299 Wahlkreise, relative Mehrheit"
+irv,Integrierte Stichwahl (AUS),Mehrheits- & Mischsysteme,"299 Wahlkreise, Rangfolge, Übertragung bis absolute Mehrheit"
+tworound,Zwei Wahlgänge (FRA),Mehrheits- & Mischsysteme,"299 Wahlkreise, Stichwahl der zwei Stärksten"
+greek,Mehrheitsbonus (GRC),Mehrheits- & Mischsysteme,"Bonus 20–50 von 300 Sitzen für stärkste Liste ab 25 %, 3 %-Hürde"
+regional,"Verhältniswahl je Land, D'Hondt (ESP)",Verhältniswahl-Varianten,"Sitze je Land nach Bevölkerung, D'Hondt, 3 % je Land"
+dk,"Bundesweite Verhältniswahl, 2 % (DNK/SWE)",Verhältniswahl-Varianten,"Ausgleich national, Hürde 2 %"
+nl,Reine Verhältniswahl (NLD),Verhältniswahl-Varianten,"D'Hondt, natürliche Hürde (1 Sitz); Kleinparteien als „Sonstige“"
+stv,Übertragbare Einzelstimme (IRL),Verhältniswahl-Varianten,"≈ 4er-Wahlkreise (je 2 Wahlkreise zusammengelegt), Rangfolge, Droop-Quote"
