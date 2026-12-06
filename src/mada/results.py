@@ -23,7 +23,8 @@ COALITIONS = {
     "Union + SPD + BSW": ("CDU/CSU", "SPD", "BSW"),
     "CDU/CSU + AfD": ("CDU/CSU", "AfD"),
 }
-PARTY_ORDER = ["Linke", "BSW", "SPD", "Grüne", "SSW", "FDP", "CDU", "CSU", "FW", "AfD", "Sonstige"]
+PARTY_ORDER = ["Die PARTEI", "Linke", "BSW", "SPD", "Grüne", "Volt", "Tierschutzpartei", "SSW", "FDP",
+               "CDU", "CSU", "FW", "AfD", "Sonstige"]
 
 
 def wide(res: pd.DataFrame) -> pd.DataFrame:
@@ -45,7 +46,7 @@ def coalition_majorities(w: pd.DataFrame, coalitions=COALITIONS) -> pd.DataFrame
     return pd.DataFrame(out, index=w.index)
 
 
-def summarize(res: pd.DataFrame, year: int, outdir) -> dict[str, pd.DataFrame]:
+def summarize(res: pd.DataFrame, year: int, outdir, tag: str = "") -> dict[str, pd.DataFrame]:
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     meta = systems_table().set_index("system")
@@ -73,6 +74,6 @@ def summarize(res: pd.DataFrame, year: int, outdir) -> dict[str, pd.DataFrame]:
         t = t.copy()
         t.insert(0, "name", meta.loc[t.index, "name"])
         t.insert(1, "category", meta.loc[t.index, "category"])
-        t.to_csv(outdir / f"{k}_{year}.csv")
+        t.to_csv(outdir / f"{k}_{year}{tag}.csv")
     meta.to_csv(outdir / "systems.csv")
     return tables

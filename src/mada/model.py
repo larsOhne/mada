@@ -31,7 +31,11 @@ TARGET_DIR = "data/reference/targets"
 
 # Positions for parties without CHES / Wahl-O-Mat coverage (assumptions, documented in
 # docs/wählermodell.md). SSW: centre-left, pro-European regional minority party.
-FALLBACK_POSITIONS = {"SSW": {"econ": 3.5, "galtan": 3.0, "pop": 3.0}}
+FALLBACK_POSITIONS = {
+    "SSW": {"econ": 3.5, "galtan": 3.0, "pop": 3.0},
+    # satirical party; Wahl-O-Mat answers are close to Linke/Grüne, strongly anti-establishment
+    "Die PARTEI": {"econ": 2.0, "galtan": 2.0, "pop": 6.5},
+}
 
 
 def _norm(p: str) -> str:
@@ -50,6 +54,7 @@ class ElectionModel:
     electorate: Electorate | None = None
     alpha: pd.DataFrame | None = None    # Zweitstimme valence, Wahlkreis x party
     erst: dict = field(default_factory=dict)
+    min_share: float = 0.015             # parties below this national share are pooled as OTHER
     fit_info: dict = field(default_factory=dict)
 
     # ------------------------------------------------------------------ build
@@ -68,7 +73,8 @@ class ElectionModel:
                 and p in pos.index]
         order = ["Linke", "BSW", "SPD", "Grüne", "FDP", "CDU", "CSU", "AfD"]
         parties = [p for p in order if p in main] + sorted(p for p in main if p not in order) + [OTHER]
-        m = cls(year=year, parties=parties, table=ct, positions=pos.reindex(parties), n=n, k=k, seed=seed)
+        m = cls(year=year, parties=parties, table=ct, positions=pos.reindex(parties), n=n, k=k, seed=seed,
+                min_share=min_share)
         loading_rows = [p for p in parties if p not in GROUPS] + [UNION]
         m.electorate = Electorate(parties, m.positions, Params.default(loading_rows, k=k),
                                   n=n, seed=seed, loading_map=GROUPS)
@@ -280,7 +286,7 @@ def save_params(model: ElectionModel, path) -> None:
     import json
     p = model.electorate.params
     out = {
-        "year": model.year, "parties": model.parties, "n": model.n, "k": model.k, "seed": model.seed,
+        "year": model.year, "parties": model.parties, "min_share": model.min_share, "n": model.n, "k": model.k, "seed": model.seed,
         "tau": p.tau, "L": p.L.tolist(), "loadings": p.loadings.to_dict(orient="index"),
         "erst": {"delta": float(model.erst["delta"]), "gamma": float(model.erst["gamma"]),
                  "omega": float(model.erst.get("omega", 0.0)),
@@ -295,7 +301,8 @@ def load_model(path, n: int | None = None) -> ElectionModel:
     import json
     with open(path, encoding="utf-8") as fh:
         d = json.load(fh)
-    m = ElectionModel.build(d["year"], n=n or d["n"], k=d["k"], seed=d["seed"])
+    m = ElectionModel.build(d["year"], min_share=d.get("min_share", 0.015), n=n or d["n"], k=d["k"],
+                            seed=d["seed"])
     if m.parties != d["parties"]:
         raise ValueError(f"party set changed: {m.parties} vs {d['parties']}")
     lo = pd.DataFrame.from_dict(d["loadings"], orient="index")

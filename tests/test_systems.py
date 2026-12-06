@@ -56,3 +56,19 @@ def test_all_systems_run_and_current_law_matches_official():
     official = {"CDU": 164, "CSU": 44, "AfD": 152, "SPD": 120, "Grüne": 85, "Linke": 64, "SSW": 1}
     assert {k: int(v) for k, v in cur[cur > 0].items()} == official
     assert tot["fptp"] == 299 and tot["current"] == 630
+
+
+@pytest.mark.skipif(not (ROOT / "data/raw/bwl/ew24_kerg2.csv").exists() or not MODEL.exists(),
+                    reason="raw 2025/EU 2024 results missing")
+def test_return_scenario_hits_interpolated_target():
+    from mada.model import load_model
+    from mada.systems import ReturnScenario, eu_shares
+    m = load_model(MODEL, n=150)
+    eu = eu_shares(parties=m.parties)
+    base = ReturnScenario.shares(m, ReturnScenario(rho=0).boost(m))
+    for rho in (0.5, 1.0):
+        b = ReturnScenario(rho=rho).boost(m)
+        sh = ReturnScenario.shares(m, b)
+        target = base["FW"] * (eu["FW"] / base["FW"]) ** rho
+        assert sh["FW"] == pytest.approx(target, rel=1e-3)
+        assert b["Sonstige"] == 0 and b["CDU"] == 0

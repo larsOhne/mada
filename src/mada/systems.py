@@ -321,23 +321,29 @@ class System:
     category: str
     fn: Callable
     description: str
+    # Return of strategically deserting voters (see ReturnScenario): None = no return (wasted-vote
+    # logic as under current law), 0.0 = full return for every small party, t > 0 = return only for
+    # parties whose returned share reaches t (threshold credible), applied per party.
+    returns: float | None = None
 
 
 SYSTEMS: list[System] = [
     # A. geltendes Recht und Parameter
     System("current", "Geltendes Recht (2025)", "Geltendes Recht & Varianten", s_current,
            "5 %-Hürde, Grundmandatsklausel (3), Zweitstimmendeckung, Sainte-Laguë, 630 Sitze"),
-    System("t4", "Hürde 4 %", "Geltendes Recht & Varianten", s_threshold(0.04), "wie geltendes Recht, Hürde 4 %"),
-    System("t3", "Hürde 3 %", "Geltendes Recht & Varianten", s_threshold(0.03), "wie geltendes Recht, Hürde 3 %"),
+    System("t4", "Hürde 4 %", "Geltendes Recht & Varianten", s_threshold(0.04), "wie geltendes Recht, Hürde 4 %",
+           returns=0.04),
+    System("t3", "Hürde 3 %", "Geltendes Recht & Varianten", s_threshold(0.03), "wie geltendes Recht, Hürde 3 %",
+           returns=0.03),
     System("t0", "Ohne Hürde", "Geltendes Recht & Varianten", s_national_pr(0.0, include_other=True),
-           "keine Sperrklausel; Kleinparteien zusammengefasst als „Sonstige“"),
+           "keine Sperrklausel; Parteien unter 0,4 % zusammengefasst als „Sonstige“", returns=0.0),
     System("nogm", "Ohne Grundmandatsklausel", "Geltendes Recht & Varianten", s_no_grundmandat, "nur 5 %-Hürde"),
     System("joint", "Gemeinsame Hürde CDU/CSU", "Geltendes Recht & Varianten", s_joint_union, "CDU und CSU gemeinsam an der Hürde gemessen"),
     System("dhondt", "D'Hondt", "Geltendes Recht & Varianten", s_method("dhondt"), "Verteilung nach D'Hondt statt Sainte-Laguë"),
     System("hare", "Hare-Niemeyer", "Geltendes Recht & Varianten", s_method("hare"), "Verteilung nach Hare-Niemeyer"),
     # B. neue Stimmzettel
-    System("backup", "Ersatzstimme", "Neue Stimmzettel", s_backup(False), "Stimmen für Parteien unter der Hürde gehen an die nächstliebste Partei"),
-    System("ranked", "Rangfolgewahl (Liste)", "Neue Stimmzettel", s_backup(True), "schwächste Partei unter der Hürde scheidet aus, Übertragung, neu zählen"),
+    System("backup", "Ersatzstimme", "Neue Stimmzettel", s_backup(False), "Stimmen für Parteien unter der Hürde gehen an die nächstliebste Partei", returns=0.0),
+    System("ranked", "Rangfolgewahl (Liste)", "Neue Stimmzettel", s_backup(True), "schwächste Partei unter der Hürde scheidet aus, Übertragung, neu zählen", returns=0.0),
     # C. frühere / Überhang-Varianten
     System("law2020", "Wahlrecht 2020", "Frühere Wahlrechte & Überhang", s_law2020, "Überhang + Ausgleich, bis 3 unausgeglichene Überhänge (598 Basis)"),
     System("law2013", "Wahlrecht 2013/17", "Frühere Wahlrechte & Überhang", s_law2013, "voller Ausgleich aller Überhänge (598 Basis)"),
@@ -345,16 +351,99 @@ SYSTEMS: list[System] = [
     # D. Mehrheits- und Mischsysteme
     System("graben", "Grabenwahlsystem", "Mehrheits- & Mischsysteme", s_grabenwahl, "299 Wahlkreissitze (relative Mehrheit) + 331 Listensitze (5 %), ohne Verrechnung"),
     System("fptp", "Relative Mehrheitswahl (UK)", "Mehrheits- & Mischsysteme", s_fptp, "nur 299 Wahlkreise, relative Mehrheit"),
-    System("irv", "Integrierte Stichwahl (AUS)", "Mehrheits- & Mischsysteme", s_irv, "299 Wahlkreise, Rangfolge, Übertragung bis absolute Mehrheit"),
+    System("irv", "Integrierte Stichwahl (AUS)", "Mehrheits- & Mischsysteme", s_irv, "299 Wahlkreise, Rangfolge, Übertragung bis absolute Mehrheit", returns=0.0),
     System("tworound", "Zwei Wahlgänge (FRA)", "Mehrheits- & Mischsysteme", s_two_round, "299 Wahlkreise, Stichwahl der zwei Stärksten"),
-    System("greek", "Mehrheitsbonus (GRC)", "Mehrheits- & Mischsysteme", s_greek_bonus, "Bonus 20–50 von 300 Sitzen für stärkste Liste ab 25 %, 3 %-Hürde"),
+    System("greek", "Mehrheitsbonus (GRC)", "Mehrheits- & Mischsysteme", s_greek_bonus, "Bonus 20–50 von 300 Sitzen für stärkste Liste ab 25 %, 3 %-Hürde", returns=0.03),
     # E. Verhältniswahl-Varianten
-    System("regional", "Verhältniswahl je Land, D'Hondt (ESP)", "Verhältniswahl-Varianten", s_regional_dhondt, "Sitze je Land nach Bevölkerung, D'Hondt, 3 % je Land"),
-    System("dk", "Bundesweite Verhältniswahl, 2 % (DNK/SWE)", "Verhältniswahl-Varianten", s_national_pr(0.02), "Ausgleich national, Hürde 2 %"),
+    System("regional", "Verhältniswahl je Land, D'Hondt (ESP)", "Verhältniswahl-Varianten", s_regional_dhondt, "Sitze je Land nach Bevölkerung, D'Hondt, 3 % je Land", returns=0.03),
+    System("dk", "Bundesweite Verhältniswahl, 2 % (DNK/SWE)", "Verhältniswahl-Varianten", s_national_pr(0.02), "Ausgleich national, Hürde 2 %", returns=0.02),
     System("nl", "Reine Verhältniswahl (NLD)", "Verhältniswahl-Varianten", s_national_pr(1 / TOTAL, "dhondt", include_other=True),
-           "D'Hondt, natürliche Hürde (1 Sitz); Kleinparteien als „Sonstige“"),
-    System("stv", "Übertragbare Einzelstimme (IRL)", "Verhältniswahl-Varianten", s_stv, "≈ 4er-Wahlkreise (je 2 Wahlkreise zusammengelegt), Rangfolge, Droop-Quote"),
+           "D'Hondt, natürliche Hürde (1 Sitz); Parteien unter 0,4 % als „Sonstige“", returns=0.0),
+    System("stv", "Übertragbare Einzelstimme (IRL)", "Verhältniswahl-Varianten", s_stv, "≈ 4er-Wahlkreise (je 2 Wahlkreise zusammengelegt), Rangfolge, Droop-Quote", returns=0.0),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Return of strategically deserting voters
+# ---------------------------------------------------------------------------
+
+def eu_shares(path="data/raw/bwl/ew24_kerg2.csv", parties=None) -> pd.Series:
+    """National list shares (of valid votes) at the European election 2024 (no threshold).
+
+    With ``parties``, parties outside that set are pooled as OTHER."""
+    from .data import load_kerg2
+    from .model import _norm
+    d = load_kerg2(path)
+    z = d[(d.level == "Bund") & (d.group_type == "party")].groupby("party").votes.sum()
+    z.index = z.index.map(_norm)
+    if parties is not None:
+        z = z.groupby(z.index.where(z.index.isin(parties), OTHER)).sum()
+    return z / z.sum()
+
+
+@dataclass
+class ReturnScenario:
+    """Sincere vote of small parties freed from the wasted-vote problem.
+
+    Observed Bundestag shares contain strategic desertion from parties without a realistic chance
+    of 5 %. For each small party j (Bundestag share below ``max_share``) the sincere target is
+    interpolated geometrically between the Bundestag 2025 and the European election 2024 share,
+    s_j(rho) = s_BTW * (s_EU / s_BTW) ** rho, and a uniform valence boost is solved so the
+    baseline electorate reaches it. rho = 0: no return, rho = 1: European election level. The EU
+    level is an upper bound (second-order election effects also favour small parties).
+    """
+    rho: float = 0.5
+    max_share: float = 0.02
+    reference: pd.Series | None = None        # EU shares; default eu_shares()
+
+    def boost(self, model: ElectionModel, iters: int = 8) -> pd.Series:
+        """Log-valence boost per party (0 for parties without return)."""
+        eu = self.reference if self.reference is not None else eu_shares(parties=model.parties)
+        el = model.electorate
+        nat = model.expected_votes()[0].drop(columns=[ABSTAIN]).sum()
+        btw = nat / nat.sum()
+        # OTHER is excluded: its EU share pools many lists that did not stand in 2025
+        small = [p for p in model.parties if btw[p] < self.max_share and p not in MINORITY_PARTIES
+                 and p != OTHER and eu.get(p, 0) > btw[p]]
+        target = pd.Series({p: btw[p] * (eu[p] / btw[p]) ** self.rho for p in small})
+        b = pd.Series(0.0, index=model.parties)
+        if self.rho == 0 or not small:
+            return b
+        elig = model.wk_meta().reindex(model.alpha.index).eligible.to_numpy(float)[:, None]
+
+        def log_share(b):
+            P = el.probabilities(model.alpha + b.reindex(model.alpha.columns).fillna(0)).mean(axis=1)
+            v = pd.Series((P * elig).sum(axis=0), index=el.options).drop(ABSTAIN)
+            return np.log(v[small] / v.sum())
+
+        # per-party secant iteration on log share (d log s / d b < 1 with heterogeneity)
+        goal = np.log(target)
+        ls = log_share(b)
+        slope = pd.Series(1.0, index=small)
+        for _ in range(iters):
+            step = (goal - ls) / slope
+            b[small] += step
+            new = log_share(b)
+            moved = step.abs() > 1e-9
+            slope[moved] = ((new - ls)[moved] / step[moved]).clip(0.1, 1.5)
+            ls = new
+            if (goal - ls).abs().max() < 1e-5:
+                break
+        return b
+
+    @staticmethod
+    def shares(model: ElectionModel, b: pd.Series) -> pd.Series:
+        z = model.expected_votes(model.alpha + b.reindex(model.alpha.columns).fillna(0))[0]
+        v = z.drop(columns=[ABSTAIN]).sum()
+        return v / v.sum()
+
+
+def _returning(system: System, b: pd.Series, returned: pd.Series) -> frozenset:
+    """Parties whose voters return under ``system`` (credible threshold rule)."""
+    if system.returns is None:
+        return frozenset()
+    cand = b[b != 0].index
+    return frozenset(p for p in cand if returned[p] >= system.returns)
 
 
 # ---------------------------------------------------------------------------
@@ -362,18 +451,39 @@ SYSTEMS: list[System] = [
 # ---------------------------------------------------------------------------
 
 def run_systems(model: ElectionModel, systems=SYSTEMS, n_draws: int = 100, shocks: Shocks | None = None,
-                seed: int = 0, include_baseline: bool = True, progress: bool = True) -> pd.DataFrame:
-    """Long table: draw (-1 = baseline), system key, party, seats, total."""
+                seed: int = 0, include_baseline: bool = True, progress: bool = True,
+                returns: ReturnScenario | None = None) -> pd.DataFrame:
+    """Long table: draw (-1 = baseline), system key, party, seats, total.
+
+    With ``returns``, systems that remove (or lower) the wasted-vote problem see the small parties'
+    returning voters: their valence is raised by the scenario's boost (computed once on the baseline,
+    then shocked like every other valence)."""
     rng = np.random.default_rng(seed)
     shocks = shocks or Shocks()
     rows = []
     draws = ([-1] if include_baseline else []) + list(range(n_draws))
+    if returns is not None and returns.rho > 0:
+        b = returns.boost(model)
+        full = ReturnScenario.shares(model, b)
+        sets = {s.key: _returning(s, b, full) for s in systems}
+    else:
+        b, sets = None, {s.key: frozenset() for s in systems}
     t0 = time.time()
     for d in draws:
-        alpha = model.alpha if d == -1 else perturb(model, rng, shocks)
-        z, e = model.expected_votes(alpha)
-        ctx = Context(model, alpha, z, e)
+        alpha0 = model.alpha if d == -1 else perturb(model, rng, shocks)
+        ctxs: dict[frozenset, Context] = {}
+
+        def ctx_for(ret: frozenset) -> Context:
+            if ret not in ctxs:
+                a = alpha0
+                if ret:
+                    a = alpha0 + b.where(b.index.isin(list(ret)), 0.0).reindex(alpha0.columns).fillna(0)
+                z, e = model.expected_votes(a)
+                ctxs[ret] = Context(model, a, z, e)
+            return ctxs[ret]
+
         for s in systems:
+            ctx = ctx_for(sets[s.key])
             seats, total = s.fn(ctx)
             for p, v in seats.items():
                 if v > 0:

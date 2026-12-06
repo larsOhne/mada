@@ -23,6 +23,7 @@ SOURCES: dict[str, str] = {
     # Official results (Bundeswahlleiterin)
     "bwl/btw25_kerg.csv": f"{BWL}/bundestagswahlen/2025/ergebnisse/opendata/btw25/csv/kerg.csv",
     "bwl/btw25_kerg2.csv": f"{BWL}/bundestagswahlen/2025/ergebnisse/opendata/btw25/csv/kerg2.csv",
+    "bwl/ew24_kerg2.csv": f"{BWL}/europawahlen/2024/ergebnisse/opendata/ew24/csv/kerg2.csv",
     "bwl/btw21w_kerg.csv": f"{BWL}/dam/jcr/73cb0955-d638-451c-8cda-44c3eb22d5a5/w-btw21_kerg.csv",
     "bwl/btw21w_kerg2.csv": f"{BWL}/dam/jcr/860495c9-83fb-4068-8a99-c1c985ffffd2/w-btw21_kerg2.csv",
     "bwl/btw17_kerg.csv": f"{BWL}/dam/jcr/72f186bb-aa56-47d3-b24c-6a46f5de22d0/btw17_kerg.csv",

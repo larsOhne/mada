@@ -71,6 +71,7 @@ GHOST = "#e9e9e9"
 KEY_COALITIONS = ["Schwarz-Rot", "Schwarz-Grün", "Kenia", "CDU/CSU + AfD"]
 CAVEAT = ("Modellannahme: Wählerpräferenzen wie 2025; strategisches Verhalten unter "
           "neuem Wahlrecht nicht modelliert.")
+SCENARIO = ""  # optional scenario line on the title card (--scenario)
 
 # Durations in seconds
 T_TITLE, T_CAT, T_REF = 5.0, 2.4, 5.5
@@ -212,6 +213,8 @@ def scene_title(fig, a):
     unc = (f"Unsicherheit: Monte-Carlo-Simulation mit {n} Ziehungen (zufällige Schocks "
            "bundesweit, je Land und je Wahlkreis)." if n else "Basisszenario ohne Monte-Carlo-Ziehungen.")
     txt(fig, 0.06, 0.335, unc, size=19, color=TEXT_2)
+    if SCENARIO:
+        txt(fig, 0.06, 0.275, SCENARIO, size=19, color=ACCENT, weight="semibold")
     # decorative row of party dots in seat order (current law)
     s = D["base"].loc["current"]
     parties = [p for p in SEAT_ORDER if s.get(p, 0) > 0] + \
@@ -588,7 +591,13 @@ def main(argv=None):
     ap.add_argument("--fast", action="store_true", help="10 fps preview, faster encode")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2)))
     ap.add_argument("--no-stills", action="store_true")
+    ap.add_argument("--scenario", default="", help="scenario line on the title card")
+    ap.add_argument("--caveat", default=None, help="replace the caveat line of the summary card")
     args = ap.parse_args(argv)
+    global SCENARIO, CAVEAT
+    SCENARIO = args.scenario
+    if args.caveat:
+        CAVEAT = args.caveat
     fps = 10 if args.fast else args.fps
     t0 = time.time()
     _init(args.input)

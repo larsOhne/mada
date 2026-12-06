@@ -60,6 +60,9 @@ PARTY_COLORS: dict[str, str] = {
     "BSW": "#6f2c91",
     "SSW": "#13306b",
     "FW": "#f08a00",
+    "Volt": "#502379",
+    "Tierschutzpartei": "#00838f",
+    "Die PARTEI": "#8b1c1c",
     "Sonstige": "#a6a6a6",
 }
 FALLBACK_COLOR = "#a6a6a6"

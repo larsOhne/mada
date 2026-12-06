@@ -20,9 +20,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("year", type=int)
     ap.add_argument("--n", type=int, default=2000)
+    ap.add_argument("--min-share", type=float, default=0.015,
+                    help="model parties individually from this national Zweitstimmen share")
+    ap.add_argument("--out", default=None, help="default data/reference/model_{year}.json")
     args = ap.parse_args()
     t = time.time()
-    m = ElectionModel.build(args.year, n=args.n)
+    m = ElectionModel.build(args.year, min_share=args.min_share, n=args.n)
     print("Parteien:", m.parties)
     r = m.fit_structural()
     rmse = np.sqrt(np.nanmean((r.fitted.values - r.target.values) ** 2))
@@ -38,7 +41,7 @@ def main() -> int:
     print(f"Wahlkreissieger korrekt: {(pred == real.reindex(pred.index)).mean():.1%}")
     law = allocate_2025(res) if args.year >= 2025 else allocate_2020(res, POPULATION[2021])
     print("Sitze (Modellstimmen):", law.seats.to_dict(), law.total)
-    save_params(m, f"data/reference/model_{args.year}.json")
+    save_params(m, args.out or f"data/reference/model_{args.year}.json")
     return 0
 
 
