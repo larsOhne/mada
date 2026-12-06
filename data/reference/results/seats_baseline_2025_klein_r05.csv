@@ -1,0 +1,23 @@
+system,name,category,Die PARTEI,Linke,BSW,SPD,Grüne,Volt,Tierschutzpartei,SSW,FDP,CDU,CSU,FW,AfD,Sonstige,total
+current,Geltendes Recht (2025),Geltendes Recht & Varianten,0,64,0,120,85,0,0,1,0,164,44,0,152,0,630
+t4,Hürde 4 %,Geltendes Recht & Varianten,0,58,33,108,76,0,0,1,29,149,39,0,137,0,630
+t3,Hürde 3 %,Geltendes Recht & Varianten,0,58,33,108,76,0,0,1,29,149,39,0,137,0,630
+t0,Ohne Hürde,Geltendes Recht & Varianten,6,52,31,102,70,9,7,1,27,141,37,13,130,4,630
+nogm,Ohne Grundmandatsklausel,Geltendes Recht & Varianten,0,64,0,120,85,0,0,1,0,164,44,0,152,0,630
+joint,Gemeinsame Hürde CDU/CSU,Geltendes Recht & Varianten,0,64,0,120,85,0,0,1,0,164,44,0,152,0,630
+dhondt,D'Hondt,Geltendes Recht & Varianten,0,64,0,120,85,0,0,1,0,165,43,0,152,0,630
+hare,Hare-Niemeyer,Geltendes Recht & Varianten,0,64,0,120,85,0,0,1,0,165,43,0,152,0,630
+backup,Ersatzstimme,Neue Stimmzettel,0,76,0,115,80,0,0,1,0,166,44,0,148,0,630
+ranked,Rangfolgewahl (Liste),Neue Stimmzettel,0,64,35,110,80,0,0,1,0,160,43,0,137,0,630
+law2020,Wahlrecht 2020,Frühere Wahlrechte & Überhang,0,67,0,125,88,0,0,1,0,174,47,0,159,0,661
+law2013,Wahlrecht 2013/17,Frühere Wahlrechte & Überhang,0,72,0,135,95,0,0,1,0,186,49,0,171,0,709
+overhang,"Alle Wahlkreissieger, Überhang ohne Ausgleich",Frühere Wahlrechte & Überhang,0,64,0,121,85,0,0,1,0,189,47,0,156,0,663
+graben,Grabenwahlsystem,Mehrheits- & Mischsysteme,0,38,0,99,50,0,0,1,0,245,70,0,127,0,630
+fptp,Relative Mehrheitswahl (UK),Mehrheits- & Mischsysteme,0,4,0,36,6,0,0,0,0,159,47,0,47,0,299
+irv,Integrierte Stichwahl (AUS),Mehrheits- & Mischsysteme,0,4,0,73,10,0,0,0,0,148,44,2,18,0,299
+tworound,Zwei Wahlgänge (FRA),Mehrheits- & Mischsysteme,0,3,0,72,11,0,0,0,0,166,46,0,1,0,299
+greek,Mehrheitsbonus (GRC),Mehrheits- & Mischsysteme,0,53,30,98,69,0,0,1,26,180,48,0,125,0,630
+regional,"Verhältniswahl je Land, D'Hondt (ESP)",Verhältniswahl-Varianten,0,57,27,110,74,0,0,1,22,155,39,4,141,0,630
+dk,"Bundesweite Verhältniswahl, 2 % (DNK/SWE)",Verhältniswahl-Varianten,0,57,32,106,75,0,0,1,28,146,38,13,134,0,630
+nl,Reine Verhältniswahl (NLD),Verhältniswahl-Varianten,6,53,30,102,71,8,7,0,27,142,37,12,131,4,630
+stv,Übertragbare Einzelstimme (IRL),Verhältniswahl-Varianten,0,42,1,136,75,0,0,0,0,172,46,0,158,0,630

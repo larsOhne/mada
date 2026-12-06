@@ -1,0 +1,23 @@
+system,name,category,Die PARTEI,Linke,BSW,SPD,Grüne,Volt,Tierschutzpartei,SSW,FDP,CDU,CSU,FW,AfD,Sonstige,total
+current,Geltendes Recht (2025),Geltendes Recht & Varianten,0.0,62.1,17.5,116.7,82.3,0.0,0.0,1.0,0.0,160.3,42.4,0.0,147.7,0.0,630.0
+t4,Hürde 4 %,Geltendes Recht & Varianten,0.0,57.8,32.9,108.6,76.6,0.0,0.0,1.0,26.9,149.2,39.4,0.0,137.5,0.0,630.0
+t3,Hürde 3 %,Geltendes Recht & Varianten,0.0,57.6,32.8,108.3,76.4,0.0,0.0,1.0,28.6,148.8,39.3,0.0,137.1,0.0,630.0
+t0,Ohne Hürde,Geltendes Recht & Varianten,6.2,52.4,30.7,101.6,70.3,8.6,7.5,1.0,26.8,141.3,37.1,12.8,129.7,4.2,630.0
+nogm,Ohne Grundmandatsklausel,Geltendes Recht & Varianten,0.0,62.1,17.5,116.7,82.3,0.0,0.0,1.0,0.0,160.3,42.4,0.0,147.7,0.0,630.0
+joint,Gemeinsame Hürde CDU/CSU,Geltendes Recht & Varianten,0.0,62.1,17.5,116.7,82.3,0.0,0.0,1.0,0.0,160.3,42.4,0.0,147.7,0.0,630.0
+dhondt,D'Hondt,Geltendes Recht & Varianten,0.0,62.0,17.3,116.8,82.2,0.0,0.0,0.9,0.0,160.7,42.1,0.0,148.0,0.0,630.0
+hare,Hare-Niemeyer,Geltendes Recht & Varianten,0.0,62.1,17.5,116.7,82.3,0.0,0.0,1.0,0.0,160.3,42.4,0.0,147.7,0.0,630.0
+backup,Ersatzstimme,Neue Stimmzettel,0.0,72.8,8.7,113.8,79.9,0.0,0.0,1.0,0.0,164.6,43.8,0.0,145.4,0.0,630.0
+ranked,Rangfolgewahl (Liste),Neue Stimmzettel,0.0,63.6,34.4,110.1,79.8,0.0,0.0,1.0,1.7,159.4,43.0,0.0,137.1,0.0,630.0
+law2020,Wahlrecht 2020,Frühere Wahlrechte & Überhang,0.0,66.1,19.1,124.1,87.6,0.0,0.0,1.0,0.0,172.3,47.0,0.0,157.3,0.0,674.5
+law2013,Wahlrecht 2013/17,Frühere Wahlrechte & Überhang,0.0,70.7,20.3,132.6,93.6,0.0,0.0,1.0,0.0,182.9,48.3,0.0,168.1,0.0,717.5
+overhang,"Alle Wahlkreissieger, Überhang ohne Ausgleich",Frühere Wahlrechte & Überhang,0.0,62.1,17.5,118.2,82.3,0.0,0.0,1.0,0.0,186.0,47.0,0.0,153.1,0.0,667.2
+graben,Grabenwahlsystem,Mehrheits- & Mischsysteme,0.0,36.3,9.1,98.5,49.9,0.0,0.0,1.0,0.0,241.3,69.2,0.0,124.6,0.0,630.0
+fptp,Relative Mehrheitswahl (UK),Mehrheits- & Mischsysteme,0.0,3.7,0.0,37.3,6.7,0.0,0.0,0.0,0.0,157.2,47.0,0.0,47.1,0.0,299.0
+irv,Integrierte Stichwahl (AUS),Mehrheits- & Mischsysteme,0.0,4.0,0.0,74.8,9.9,0.0,0.0,0.1,0.0,145.7,44.3,1.7,18.5,0.0,299.0
+tworound,Zwei Wahlgänge (FRA),Mehrheits- & Mischsysteme,0.0,3.5,0.0,70.2,10.8,0.0,0.0,0.0,0.0,166.6,45.9,0.0,1.9,0.0,299.0
+greek,Mehrheitsbonus (GRC),Mehrheits- & Mischsysteme,0.0,52.5,29.9,98.6,69.6,0.0,0.0,1.0,26.0,179.8,47.6,0.0,124.9,0.0,630.0
+regional,"Verhältniswahl je Land, D'Hondt (ESP)",Verhältniswahl-Varianten,0.0,57.0,26.8,110.1,73.2,0.0,0.0,1.0,22.4,154.3,39.1,4.0,142.1,0.0,630.0
+dk,"Bundesweite Verhältniswahl, 2 % (DNK/SWE)",Verhältniswahl-Varianten,0.0,57.0,32.2,107.1,75.6,0.0,0.0,1.0,27.9,146.9,38.6,8.7,134.9,0.0,630.0
+nl,Reine Verhältniswahl (NLD),Verhältniswahl-Varianten,5.8,52.5,30.5,102.3,70.6,8.2,7.0,0.2,26.6,142.4,37.0,12.5,130.7,3.8,630.0
+stv,Übertragbare Einzelstimme (IRL),Verhältniswahl-Varianten,0.0,41.5,1.0,138.2,70.7,0.0,0.0,0.0,0.0,172.9,46.0,0.0,159.7,0.0,630.0

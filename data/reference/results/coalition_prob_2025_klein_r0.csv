@@ -1,0 +1,23 @@
+system,name,category,Schwarz-Rot,Kenia,Schwarz-Grün,Deutschland,Jamaika,CDU/CSU + FDP,CDU/CSU allein,Ampel,Rot-Grün,Grün-Rot-Rot,Union + SPD + BSW,CDU/CSU + AfD
+current,Geltendes Recht (2025),Geltendes Recht & Varianten,0.535,1.0,0.0,0.535,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+t4,Hürde 4 %,Geltendes Recht & Varianten,0.008,1.0,0.0,0.945,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+t3,Hürde 3 %,Geltendes Recht & Varianten,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+t0,Ohne Hürde,Geltendes Recht & Varianten,0.0,1.0,0.0,0.035,0.0,0.0,0.0,0.0,0.0,0.0,0.398,0.052
+nogm,Ohne Grundmandatsklausel,Geltendes Recht & Varianten,0.535,1.0,0.0,0.535,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+joint,Gemeinsame Hürde CDU/CSU,Geltendes Recht & Varianten,0.535,1.0,0.0,0.535,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+dhondt,D'Hondt,Geltendes Recht & Varianten,0.535,1.0,0.0,0.535,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+hare,Hare-Niemeyer,Geltendes Recht & Varianten,0.535,1.0,0.0,0.535,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+backup,Ersatzstimme,Neue Stimmzettel,0.63,1.0,0.0,0.63,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+ranked,Rangfolgewahl (Liste),Neue Stimmzettel,0.282,1.0,0.0,0.33,0.0,0.0,0.0,0.0,0.0,0.0,0.998,0.96
+law2020,Wahlrecht 2020,Frühere Wahlrechte & Überhang,0.58,1.0,0.0,0.58,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+law2013,Wahlrecht 2013/17,Frühere Wahlrechte & Überhang,0.538,1.0,0.0,0.538,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+overhang,"Alle Wahlkreissieger, Überhang ohne Ausgleich",Frühere Wahlrechte & Überhang,0.998,1.0,0.0,0.998,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+graben,Grabenwahlsystem,Mehrheits- & Mischsysteme,1.0,1.0,1.0,1.0,1.0,0.37,0.37,0.0,0.0,0.0,1.0,1.0
+fptp,Relative Mehrheitswahl (UK),Mehrheits- & Mischsysteme,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+irv,Integrierte Stichwahl (AUS),Mehrheits- & Mischsysteme,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+tworound,Zwei Wahlgänge (FRA),Mehrheits- & Mischsysteme,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+greek,Mehrheitsbonus (GRC),Mehrheits- & Mischsysteme,0.992,1.0,0.0,1.0,0.985,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+regional,"Verhältniswahl je Land, D'Hondt (ESP)",Verhältniswahl-Varianten,0.0,1.0,0.0,0.998,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+dk,"Bundesweite Verhältniswahl, 2 % (DNK/SWE)",Verhältniswahl-Varianten,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+nl,Reine Verhältniswahl (NLD),Verhältniswahl-Varianten,0.0,1.0,0.0,0.098,0.0,0.0,0.0,0.0,0.0,0.0,0.605,0.16
+stv,Übertragbare Einzelstimme (IRL),Verhältniswahl-Varianten,1.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0

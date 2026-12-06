@@ -2,7 +2,7 @@ system,name,category,description
 current,Geltendes Recht (2025),Geltendes Recht & Varianten,"5 %-Hürde, Grundmandatsklausel (3), Zweitstimmendeckung, Sainte-Laguë, 630 Sitze"
 t4,Hürde 4 %,Geltendes Recht & Varianten,"wie geltendes Recht, Hürde 4 %"
 t3,Hürde 3 %,Geltendes Recht & Varianten,"wie geltendes Recht, Hürde 3 %"
-t0,Ohne Hürde,Geltendes Recht & Varianten,keine Sperrklausel; Kleinparteien zusammengefasst als „Sonstige“
+t0,Ohne Hürde,Geltendes Recht & Varianten,"keine Sperrklausel; Parteien unter 0,4 % zusammengefasst als „Sonstige“"
 nogm,Ohne Grundmandatsklausel,Geltendes Recht & Varianten,nur 5 %-Hürde
 joint,Gemeinsame Hürde CDU/CSU,Geltendes Recht & Varianten,CDU und CSU gemeinsam an der Hürde gemessen
 dhondt,D'Hondt,Geltendes Recht & Varianten,Verteilung nach D'Hondt statt Sainte-Laguë
@@ -19,5 +19,5 @@ tworound,Zwei Wahlgänge (FRA),Mehrheits- & Mischsysteme,"299 Wahlkreise, Stichw
 greek,Mehrheitsbonus (GRC),Mehrheits- & Mischsysteme,"Bonus 20–50 von 300 Sitzen für stärkste Liste ab 25 %, 3 %-Hürde"
 regional,"Verhältniswahl je Land, D'Hondt (ESP)",Verhältniswahl-Varianten,"Sitze je Land nach Bevölkerung, D'Hondt, 3 % je Land"
 dk,"Bundesweite Verhältniswahl, 2 % (DNK/SWE)",Verhältniswahl-Varianten,"Ausgleich national, Hürde 2 %"
-nl,Reine Verhältniswahl (NLD),Verhältniswahl-Varianten,"D'Hondt, natürliche Hürde (1 Sitz); Kleinparteien als „Sonstige“"
+nl,Reine Verhältniswahl (NLD),Verhältniswahl-Varianten,"D'Hondt, natürliche Hürde (1 Sitz); Parteien unter 0,4 % als „Sonstige“"
 stv,Übertragbare Einzelstimme (IRL),Verhältniswahl-Varianten,"≈ 4er-Wahlkreise (je 2 Wahlkreise zusammengelegt), Rangfolge, Droop-Quote"
